@@ -1,0 +1,92 @@
+version: "2"
+type: frontend
+tech_stack:
+  - Javascript
+  - React
+  - Vite
+  - CSS (Vanilla)
+  - lucide-react
+routes:
+  - path: /
+    file: src/App.jsx
+    auth_required: false
+    description: Single page application that renders all public and admin pages based on activePage state.
+features:
+  - name: Public Pages
+    description: View public information like Beranda, Tentang Kami, Visi Misi, Prodi, Dosen, PMB, Berita, Galeri, Kontak.
+    files:
+      - src/App.jsx
+      - src/pages/BerandaPage.jsx
+      - src/pages/DosenPage.jsx
+      - src/pages/ProdiPage.jsx
+      - src/pages/BeritaPage.jsx
+      - src/pages/GaleriPage.jsx
+    entry_route: /
+    user_interactions:
+      - Click navigation links in Navbar to view different pages
+      - View lists of news, lecturers, and study programs
+    api_calls:
+      - method: GET
+        endpoint: /api/berita
+      - method: GET
+        endpoint: /api/dosen
+      - method: GET
+        endpoint: /api/prodi
+      - method: GET
+        endpoint: /api/galeri
+      - method: GET
+        endpoint: /api/statis
+      - method: GET
+        endpoint: /api/pengaturan
+    auth_required: false
+  - name: Admin Login
+    description: Admin authentication page.
+    files:
+      - src/pages/admin/AdminLoginPage.jsx
+    entry_route: /
+    user_interactions:
+      - Click Login Admin button
+      - Fill username input field (admin)
+      - Fill password input field (admin123)
+      - Click Login button
+    api_calls: []
+    auth_required: false
+  - name: Admin Dashboard
+    description: Admin CRUD pages for managing Dosen, Prodi, Galeri, Berita, Statis, Pengaturan.
+    files:
+      - src/pages/admin/AdminDashboardPage.jsx
+      - src/pages/admin/AdminDosenPage.jsx
+      - src/pages/admin/AdminProdiPage.jsx
+      - src/pages/admin/AdminGaleriPage.jsx
+      - src/pages/admin/AdminBeritaPage.jsx
+    entry_route: /
+    user_interactions:
+      - Navigate through sidebar to different admin entities
+      - Click Add button to open modal
+      - Fill form fields and submit to create
+      - Click Edit button to update
+      - Click Delete button to remove
+    api_calls:
+      - method: POST
+        endpoint: /api/dosen
+      - method: PUT
+        endpoint: /api/dosen/:id
+      - method: DELETE
+        endpoint: /api/dosen/:id
+      - method: POST
+        endpoint: /api/prodi
+      - method: PUT
+        endpoint: /api/prodi/:id
+      - method: DELETE
+        endpoint: /api/prodi/:id
+      - method: POST
+        endpoint: /api/berita
+      - method: PUT
+        endpoint: /api/berita/:id
+      - method: DELETE
+        endpoint: /api/berita/:id
+    auth_required: true
+known_limitations:
+  - issue: Uses state-based routing instead of URL-based routing (no React Router)
+    location: src/App.jsx
+    impact: All pages are served on the root `/` path, navigation happens via clicking elements rather than direct URL navigation.

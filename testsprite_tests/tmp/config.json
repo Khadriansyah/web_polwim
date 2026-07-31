@@ -1,0 +1,17 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:3000",
+  "executionArgs": {
+    "projectName": "website_poltek",
+    "projectPath": "c:\\Users\\HP\\NGODING\\website_poltek",
+    "testIds": [],
+    "additionalInstruction": "",
+    "serverMode": "development",
+    "envs": {
+      "API_KEY": "sk-user-sRaZtxBzASI0qJdEODHaZKYShXrdxlDa_LBOYkyzDIGm34jZqso0KRru4ndh5N-mRHCenn5TOxqMkpp_yVVEW73ERbyf7V88PGOGRFtq7rKQ-lQZywUMnYzV8Mqceo92JPs"
+    }
+  },
+  "serverPort": 51487
+}

@@ -1,0 +1,364 @@
+[
+  {
+    "id": "TC001",
+    "title": "Log in as admin and access the dashboard",
+    "description": "This verifies that an admin can sign in with valid credentials and reach the dashboard successfully.",
+    "category": "Admin Login",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Open the admin login page"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with admin"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with admin123"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the admin dashboard is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC002",
+    "title": "Browse campus information sections from the home page",
+    "description": "This verifies that a public visitor can move through the main campus information sections and reach each public page from the homepage.",
+    "category": "Public Information Pages",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to the campus profile section"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the campus profile content is displayed"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to the vision and mission section"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the vision and mission content is displayed"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to the study programs section"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the study programs content is displayed"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to the lecturers section"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the lecturers content is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC003",
+    "title": "Add a new lecturer from the admin dashboard",
+    "description": "This verifies that an admin can create a lecturer record and see it appear in the management list.",
+    "category": "Admin Content Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Open the admin login page"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with admin"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with admin123"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Open the lecturers section in the dashboard"
+      },
+      {
+        "type": "action",
+        "description": "Start adding a new lecturer"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the lecturer form details with valid values"
+      },
+      {
+        "type": "action",
+        "description": "Submit the lecturer form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new lecturer appears in the management list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC004",
+    "title": "Edit an existing study program from the admin dashboard",
+    "description": "This verifies that an admin can update a study program and see the revised data in the management list.",
+    "category": "Admin Content Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Open the admin login page"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with admin"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with admin123"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Open the study programs section in the dashboard"
+      },
+      {
+        "type": "action",
+        "description": "Select an existing study program to edit"
+      },
+      {
+        "type": "action",
+        "description": "Update the study program details with valid values"
+      },
+      {
+        "type": "action",
+        "description": "Submit the study program changes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updated study program appears in the management list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC005",
+    "title": "Delete a news item from the admin dashboard",
+    "description": "This verifies that an admin can remove a news item and no longer see it in the management list.",
+    "category": "Admin Content Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Open the admin login page"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with admin"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with admin123"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Open the news section in the dashboard"
+      },
+      {
+        "type": "action",
+        "description": "Select an existing news item to delete"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the deletion"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the news item is removed from the management list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC006",
+    "title": "Open the news list and read a news item",
+    "description": "This verifies that a visitor can browse campus news, open a news item, and see its full content.",
+    "category": "Public Information Pages",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to the news section"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the news list is displayed"
+      },
+      {
+        "type": "action",
+        "description": "Open a news item from the list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the selected news article content is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC007",
+    "title": "Browse lecturers and study programs from the public site",
+    "description": "This verifies that a prospective student can inspect lecturer profiles and study program information on the public site.",
+    "category": "Public Information Pages",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to the lecturers section"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the lecturers list is displayed"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to the study programs section"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the study programs list is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC008",
+    "title": "View the gallery items from the public site",
+    "description": "This verifies that a visitor can open the gallery section and see campus gallery items.",
+    "category": "Public Information Pages",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to the gallery section"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the gallery items are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC009",
+    "title": "Check PMB and contact information from the public site",
+    "description": "This verifies that a visitor can open the admissions and contact sections and see the campus information needed to inquire or apply.",
+    "category": "Public Information Pages",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to the admissions section"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the admissions information is displayed"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to the contact section"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the contact information is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC010",
+    "title": "Reject invalid admin credentials",
+    "description": "This verifies that invalid login details are blocked and a validation error is shown to the user.",
+    "category": "Admin Login",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Open the admin login page"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with invalid credentials"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with invalid credentials"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a login validation error is visible"
+      }
+    ],
+    "priority": "Low"
+  }
+]

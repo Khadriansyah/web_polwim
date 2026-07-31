@@ -1,0 +1,6 @@
+testsprite_tests\tmp\config.json
+node_modules/
+.env
+dist/
+.DS_Store
+*.log

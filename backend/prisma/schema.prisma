@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Berita {
+  id            Int      @id @default(autoincrement())
+  judul         String
+  konten        String   @db.Text
+  gambar        String?
+  kategori      String
+  statusPublish Boolean  @default(false)
+  tanggal       DateTime @default(now())
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Dosen {
+  id              Int      @id @default(autoincrement())
+  nama            String
+  gelar           String
+  prodi           String
+  jabatan         String
+  email           String?
+  bio             String?  @db.Text
+  foto            String?
+  bidangKeahlian  Json?    // Array of strings stored as JSON
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model ProgramStudi {
+  id              Int      @id @default(autoincrement())
+  kode            String   @unique
+  nama            String
+  jenjang         String
+  akreditasi      String   @default("Baik")
+  deskripsi       String   @db.Text
+  profilLulusan   Json?    // Array of strings stored as JSON
+  icon            String?
+  color           String?
+  jumlahDosen     Int      @default(0)
+  jumlahMahasiswa Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Galeri {
+  id         Int      @id @default(autoincrement())
+  judul      String
+  deskripsi  String?  @db.Text
+  tanggal    String?
+  cover      String?
+  photos     Json?    // Array of { id, caption } stored as JSON
+  jumlahFoto Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model HalamanStatis {
+  id        Int      @id @default(autoincrement())
+  slug      String   @unique
+  judul     String
+  konten    String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Pengaturan {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique
+  value     String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
