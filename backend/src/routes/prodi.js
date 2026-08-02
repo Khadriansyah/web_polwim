@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const prisma = require('../prismaClient');
+const verifyToken = require('../middleware/authMiddleware');
 
 // GET all program studi
 router.get('/', async (req, res) => {
@@ -29,7 +30,7 @@ router.get('/:id', async (req, res) => {
 });
 
 // POST new prodi
-router.post('/', async (req, res) => {
+router.post('/', verifyToken, async (req, res) => {
   try {
     const { kode, nama, jenjang, akreditasi, deskripsi, profilLulusan, icon, color, jumlahDosen, jumlahMahasiswa } = req.body;
 
@@ -63,7 +64,7 @@ router.post('/', async (req, res) => {
 });
 
 // PUT update prodi
-router.put('/:id', async (req, res) => {
+router.put('/:id', verifyToken, async (req, res) => {
   try {
     const id = parseInt(req.params.id);
     const { kode, nama, jenjang, akreditasi, deskripsi, profilLulusan, icon, color, jumlahDosen, jumlahMahasiswa } = req.body;
@@ -99,7 +100,7 @@ router.put('/:id', async (req, res) => {
 });
 
 // DELETE prodi
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', verifyToken, async (req, res) => {
   try {
     const id = parseInt(req.params.id);
     await prisma.programStudi.delete({ where: { id } });

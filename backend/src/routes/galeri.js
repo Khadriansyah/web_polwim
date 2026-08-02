@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const prisma = require('../prismaClient');
+const verifyToken = require('../middleware/authMiddleware');
 
 // GET all galeri albums
 router.get('/', async (req, res) => {
@@ -29,7 +30,7 @@ router.get('/:id', async (req, res) => {
 });
 
 // POST new album
-router.post('/', async (req, res) => {
+router.post('/', verifyToken, async (req, res) => {
   try {
     const { judul, deskripsi, tanggal, cover, photos } = req.body;
 
@@ -53,7 +54,7 @@ router.post('/', async (req, res) => {
 });
 
 // PUT update album
-router.put('/:id', async (req, res) => {
+router.put('/:id', verifyToken, async (req, res) => {
   try {
     const id = parseInt(req.params.id);
     const { judul, deskripsi, tanggal, cover, photos } = req.body;
@@ -81,7 +82,7 @@ router.put('/:id', async (req, res) => {
 });
 
 // DELETE album
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', verifyToken, async (req, res) => {
   try {
     const id = parseInt(req.params.id);
     await prisma.galeri.delete({ where: { id } });

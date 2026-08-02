@@ -1,4 +1,4 @@
-# PRD: Website Kampus Politeknik Wahdah Islamiyah Makassar (polwim.ac.id)
+# PRD: Website Kampus Politeknik Wahdah Islamiyah Makassar (poltekwim.ac.id)
 
 **Versi:** 2.0
 **Tanggal:** 29 Juli 2026
@@ -8,17 +8,17 @@
 
 ## 1. Ringkasan Eksekutif
 
-Dokumen ini menjelaskan kebutuhan pengembangan website resmi baru Politeknik Wahdah Islamiyah Makassar dengan domain **polwim.ac.id**, menggantikan website lama di uwais.ac.id. Website akan menampilkan profil kampus, berita/pengumuman, galeri kegiatan, direktori dosen & program studi, informasi Penerimaan Mahasiswa Baru (PMB), serta dilengkapi panel admin sederhana (single admin) untuk mengelola seluruh konten secara mandiri tanpa bantuan developer.
+Dokumen ini menjelaskan kebutuhan pengembangan website resmi baru Politeknik Wahdah Islamiyah Makassar dengan domain **poltekwim.ac.id**, menggantikan website lama di uwais.ac.id. Website akan menampilkan profil kampus, berita/pengumuman, galeri kegiatan, direktori dosen & program studi, informasi Penerimaan Mahasiswa Baru (PMB), serta dilengkapi panel admin sederhana (single admin) untuk mengelola seluruh konten secara mandiri tanpa bantuan developer.
 
 ## 2. Latar Belakang & Tujuan
 
-**Latar belakang:** Kampus ingin membangun ulang website resmi dengan domain baru (polwim.ac.id) untuk menggantikan website sebelumnya, dengan tampilan yang lebih segar (identitas warna teal) dan pengelolaan konten yang lebih mudah bagi admin.
+**Latar belakang:** Kampus ingin membangun ulang website resmi dengan domain baru (poltekwim.ac.id) untuk menggantikan website sebelumnya, dengan tampilan yang lebih segar (identitas warna teal) dan pengelolaan konten yang lebih mudah bagi admin.
 
 **Tujuan produk:**
 - Menyediakan informasi kampus yang akurat, lengkap, dan mudah diakses oleh masyarakat umum.
 - Mendukung proses PMB dengan menyajikan informasi jalur pendaftaran, syarat, dan jadwal secara jelas.
 - Memberikan kemudahan bagi admin untuk memperbarui konten (berita, galeri, direktori) tanpa keterlibatan teknis.
-- Menghadirkan identitas visual baru yang konsisten (warna khas teal) di domain polwim.ac.id.
+- Menghadirkan identitas visual baru yang konsisten (warna khas teal) di domain poltekwim.ac.id.
 
 ## 3. Target Pengguna
 
@@ -127,12 +127,12 @@ Berdasarkan website lama (uwais.ac.id), berikut konten inti yang sudah tersedia 
 
 ## 11. Asumsi & Ketergantungan
 
-- Domain website baru: **polwim.ac.id** (menggantikan website lama di uwais.ac.id)
+- Domain website baru: **poltekwim.ac.id** (menggantikan website lama di uwais.ac.id)
 - Konten awal (teks profil, foto, data dosen) disiapkan/dimigrasikan oleh pihak kampus, sebagian dapat merujuk pada konten website lama (lihat Bagian 10)
 - Tidak ada integrasi ke sistem akademik (SIAKAD, e-learning, dll) di Fase 1 — sistem-sistem tersebut jika masih digunakan cukup ditautkan sebagai link eksternal, tidak dibangun ulang
 - Website menggunakan satu bahasa saja, yaitu Bahasa Indonesia
 - Identitas warna utama adalah teal, dengan logo & gaya desain mengikuti website sebelumnya
-- Nama & identitas institusi (Politeknik Wahdah Islamiyah Makassar / UWAIS) tidak berubah meskipun domain berpindah ke polwim.ac.id
+- Nama & identitas institusi (Politeknik Wahdah Islamiyah Makassar / UWAIS) tidak berubah meskipun domain berpindah ke poltekwim.ac.id
 - Sistem eksternal (SIAKAD, E-Learning, Perpustakaan, Jurnal Ilmiah) tetap ditautkan di navigasi/footer, mengacu pada struktur link website sebelumnya
 
 ## 12. Rekomendasi Tumpukan Teknologi (Opsional)
@@ -153,14 +153,14 @@ Karena kebutuhan adalah CMS sederhana dengan single-admin, ada dua opsi yang bis
 
 ## 14. Roadmap Pengembangan (Saran)
 
-- **Fase 1 (MVP):** seluruh scope di atas — halaman publik inti + panel admin dasar, dengan branding teal, domain polwim.ac.id
+- **Fase 1 (MVP):** seluruh scope di atas — halaman publik inti + panel admin dasar, dengan branding teal, domain poltekwim.ac.id
 - **Fase 2 (opsional, jika dibutuhkan ke depan):** formulir pendaftaran PMB online, multi-role admin dengan alur approval, integrasi ke sistem akademik
 
 ## 15. Status Dokumen
 
 Seluruh kebutuhan utama sudah dikonfirmasi:
 
-- Identitas institusi (Politeknik Wahdah Islamiyah Makassar / UWAIS) tetap sama, hanya domain yang baru (polwim.ac.id)
+- Identitas institusi (Politeknik Wahdah Islamiyah Makassar / UWAIS) tetap sama, hanya domain yang baru (poltekwim.ac.id)
 - Konten inti (sejarah, visi misi, tujuan, struktur organisasi, program studi) digunakan apa adanya dari website lama
 - Logo dan gaya desain mengikuti yang sudah ada, dengan aksen warna teal
 - Tautan sistem eksternal (SIAKAD, E-Learning, Perpustakaan, Jurnal Ilmiah) dipertahankan

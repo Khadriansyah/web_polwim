@@ -59,10 +59,10 @@ export default function Navbar({ activePage, onNavigate }) {
           {/* Logo */}
           <button className="navbar-logo" onClick={() => handleNav('beranda')}>
             <div className="navbar-logo-icon">
-              <GraduationCap size={24} />
+              <img src="/logo.png" alt="Logo POLTEKWIM" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
             </div>
             <div className="navbar-logo-text">
-              <span className="navbar-logo-name">POLWIM</span>
+              <span className="navbar-logo-name">POLTEKWIM</span>
               <span className="navbar-logo-sub">Politeknik Wahdah Islamiyah</span>
             </div>
           </button>
@@ -120,9 +120,9 @@ export default function Navbar({ activePage, onNavigate }) {
           <div className="mobile-menu animate-slide-left" onClick={e => e.stopPropagation()}>
             <div className="mobile-menu-header">
               <div className="navbar-logo-icon">
-                <GraduationCap size={20} />
+                <img src="/logo.png" alt="Logo POLTEKWIM" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
               </div>
-              <span className="font-semibold">POLWIM</span>
+              <span className="font-semibold">POLTEKWIM</span>
               <button className="mobile-menu-close" onClick={() => setMobileOpen(false)}>
                 <X size={20} />
               </button>
@@ -216,12 +216,9 @@ export default function Navbar({ activePage, onNavigate }) {
         .navbar-logo-icon {
           width: 40px;
           height: 40px;
-          border-radius: var(--radius-lg);
-          background: linear-gradient(135deg, var(--teal-600), var(--teal-500));
           display: flex;
           align-items: center;
           justify-content: center;
-          color: white;
         }
 
         .navbar-logo-text {

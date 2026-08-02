@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const prisma = require('../prismaClient');
+const verifyToken = require('../middleware/authMiddleware');
 
 // GET all static pages
 router.get('/', async (req, res) => {
@@ -44,7 +45,7 @@ router.get('/:slug', async (req, res) => {
 });
 
 // PUT upsert static page by slug
-router.put('/:slug', async (req, res) => {
+router.put('/:slug', verifyToken, async (req, res) => {
   try {
     const slug = req.params.slug;
     const { judul, konten } = req.body;

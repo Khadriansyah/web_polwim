@@ -65,9 +65,9 @@ export default function BerandaPage({ onNavigate }) {
           <div className="stats-grid">
             {[
               { value: statistikKampus.programStudi, label: 'Program Studi', icon: BookOpen },
-              { value: statistikKampus.dosen + '+', label: 'Dosen Profesional', icon: Users },
-              { value: statistikKampus.mahasiswaAktif + '+', label: 'Mahasiswa Aktif', icon: GraduationCap },
-              { value: statistikKampus.lulusan + '+', label: 'Total Alumni', icon: TrendingUp }
+              { value: statistikKampus.dosen, label: 'Dosen Profesional', icon: Users },
+              { value: statistikKampus.mahasiswaAktif, label: 'Mahasiswa Aktif', icon: GraduationCap },
+              { value: statistikKampus.lulusan, label: 'Total Alumni', icon: TrendingUp }
             ].map((stat, i) => (
               <div key={i} className={`stat-card animate-fade-in-up delay-${i + 1}`}>
                 <div className="stat-icon">
@@ -168,7 +168,7 @@ export default function BerandaPage({ onNavigate }) {
         </div>
         <div className="container text-center" style={{ position: 'relative', zIndex: 2 }}>
           <SectionTitle
-            title="Raih Masa Depanmu di POLWIM"
+            title="Raih Masa Depanmu di POLTEKWIM"
             subtitle="Pendaftaran Mahasiswa Baru Gelombang II Tahun Akademik 2026/2027 telah dibuka. Jangan lewatkan kesempatan ini!"
             light
           />

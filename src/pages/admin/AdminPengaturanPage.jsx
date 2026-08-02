@@ -1,18 +1,25 @@
 import { useState } from 'react'
-import { Settings, Save, CheckCircle2, Globe, Share2, ExternalLink, Search, Plus, Trash2 } from 'lucide-react'
+import { Settings, Save, CheckCircle2, Globe, Share2, ExternalLink, Search, Plus, Trash2, Lock, KeyRound, Eye, EyeOff } from 'lucide-react'
 import { useAdminData } from '../../context/AdminDataContext'
 
 export default function AdminPengaturanPage() {
-  const { kontakInfo, updateKontakInfo } = useAdminData()
+  const { kontakInfo, updateKontakInfo, changePassword } = useAdminData()
 
   const [showSavedNotification, setShowSavedNotification] = useState(false)
+
+  // Password change state
+  const [passwordForm, setPasswordForm] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' })
+  const [passwordMsg, setPasswordMsg] = useState({ type: '', text: '' })
+  const [passwordLoading, setPasswordLoading] = useState(false)
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false)
+  const [showNewPassword, setShowNewPassword] = useState(false)
 
   const [formData, setFormData] = useState({
     alamat: kontakInfo.alamat || '',
     telepon: kontakInfo.telepon || '',
     whatsapp: kontakInfo.whatsapp || '',
     email: kontakInfo.email || '',
-    website: kontakInfo.website || 'https://polwim.ac.id',
+    website: kontakInfo.website || 'https://poltekwim.ac.id',
     jamKerja: kontakInfo.jamKerja || 'Senin — Jumat: 08:00 — 16:00 WITA',
     sosialMedia: {
       instagram: kontakInfo.sosialMedia?.instagram || '',
@@ -21,8 +28,8 @@ export default function AdminPengaturanPage() {
       tiktok: kontakInfo.sosialMedia?.tiktok || ''
     },
     sistemEksternal: kontakInfo.sistemEksternal ? [...kontakInfo.sistemEksternal] : [],
-    seoTitle: 'Politeknik Wahdah Islamiyah Makassar | Kampus Vokasi Islami (polwim.ac.id)',
-    seoDescription: 'Website resmi Politeknik Wahdah Islamiyah Makassar (POLWIM). Menyelenggarakan pendidikan vokasi D-III dan D-IV berbasis kompetensi dan nilai Islam.'
+    seoTitle: 'Politeknik Wahdah Islamiyah Makassar | Kampus Vokasi Islami (poltekwim.ac.id)',
+    seoDescription: 'Website resmi Politeknik Wahdah Islamiyah Makassar (POLTEKWIM). Menyelenggarakan pendidikan vokasi D-III dan D-IV berbasis kompetensi dan nilai Islam.'
   })
 
   const handleSubmit = (e) => {
@@ -293,6 +300,116 @@ export default function AdminPengaturanPage() {
           </button>
         </div>
       </form>
+
+      {/* Keamanan Akun — Ganti Password */}
+      <div className="admin-card p-6" style={{ marginTop: '1.5rem' }}>
+        <h3 className="font-bold text-lg text-gray-900 mb-4 flex items-center gap-2">
+          <KeyRound size={18} className="text-teal" />
+          Keamanan Akun — Ubah Password
+        </h3>
+
+        {passwordMsg.text && (
+          <div className={`admin-alert ${passwordMsg.type === 'success' ? 'admin-alert-success' : 'admin-alert-danger'} flex items-center gap-2 mb-4 animate-fade-in-down`}>
+            {passwordMsg.type === 'success' ? <CheckCircle2 size={18} /> : <Lock size={18} />}
+            <span>{passwordMsg.text}</span>
+          </div>
+        )}
+
+        <form onSubmit={async (e) => {
+          e.preventDefault()
+          setPasswordMsg({ type: '', text: '' })
+
+          if (passwordForm.newPassword.length < 6) {
+            setPasswordMsg({ type: 'error', text: 'Password baru minimal 6 karakter.' })
+            return
+          }
+          if (passwordForm.newPassword !== passwordForm.confirmPassword) {
+            setPasswordMsg({ type: 'error', text: 'Konfirmasi password tidak cocok.' })
+            return
+          }
+
+          setPasswordLoading(true)
+          const result = await changePassword(passwordForm.currentPassword, passwordForm.newPassword)
+          setPasswordLoading(false)
+
+          if (result.success) {
+            setPasswordMsg({ type: 'success', text: result.message })
+            setPasswordForm({ currentPassword: '', newPassword: '', confirmPassword: '' })
+          } else {
+            setPasswordMsg({ type: 'error', text: result.message })
+          }
+        }}>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+            <div className="form-group">
+              <label className="required font-semibold text-sm">Password Saat Ini</label>
+              <div className="input-with-icon">
+                <Lock size={18} className="input-icon" />
+                <input
+                  type={showCurrentPassword ? 'text' : 'password'}
+                  className="form-control text-sm"
+                  placeholder="Masukkan password lama"
+                  value={passwordForm.currentPassword}
+                  onChange={(e) => setPasswordForm({ ...passwordForm, currentPassword: e.target.value })}
+                  required
+                />
+                <button
+                  type="button"
+                  className="input-eye-btn"
+                  onClick={() => setShowCurrentPassword(!showCurrentPassword)}
+                >
+                  {showCurrentPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                </button>
+              </div>
+            </div>
+
+            <div className="form-group">
+              <label className="required font-semibold text-sm">Password Baru</label>
+              <div className="input-with-icon">
+                <KeyRound size={18} className="input-icon" />
+                <input
+                  type={showNewPassword ? 'text' : 'password'}
+                  className="form-control text-sm"
+                  placeholder="Minimal 6 karakter"
+                  value={passwordForm.newPassword}
+                  onChange={(e) => setPasswordForm({ ...passwordForm, newPassword: e.target.value })}
+                  required
+                  minLength={6}
+                />
+                <button
+                  type="button"
+                  className="input-eye-btn"
+                  onClick={() => setShowNewPassword(!showNewPassword)}
+                >
+                  {showNewPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                </button>
+              </div>
+            </div>
+
+            <div className="form-group">
+              <label className="required font-semibold text-sm">Konfirmasi Password Baru</label>
+              <div className="input-with-icon">
+                <KeyRound size={18} className="input-icon" />
+                <input
+                  type={showNewPassword ? 'text' : 'password'}
+                  className="form-control text-sm"
+                  placeholder="Ulangi password baru"
+                  value={passwordForm.confirmPassword}
+                  onChange={(e) => setPasswordForm({ ...passwordForm, confirmPassword: e.target.value })}
+                  required
+                  minLength={6}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-end">
+            <button type="submit" className="btn btn-primary" disabled={passwordLoading}>
+              <Lock size={16} />
+              <span>{passwordLoading ? 'Memproses...' : 'Ubah Password'}</span>
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   )
 }

@@ -4,26 +4,24 @@ import { useAdminData } from '../../context/AdminDataContext'
 
 export default function AdminLoginPage({ onNavigate }) {
   const { loginAdmin } = useAdminData()
-  const [username, setUsername] = useState('admin')
-  const [password, setPassword] = useState('admin123')
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
   const [loading, setLoading] = useState(false)
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     setErrorMsg('')
     setLoading(true)
 
-    setTimeout(() => {
-      const res = loginAdmin(username, password)
-      setLoading(false)
-      if (res.success) {
-        onNavigate('admin-dashboard')
-      } else {
-        setErrorMsg(res.message)
-      }
-    }, 400)
+    const res = await loginAdmin(username, password)
+    setLoading(false)
+    if (res.success) {
+      onNavigate('admin-dashboard')
+    } else {
+      setErrorMsg(res.message)
+    }
   }
 
   return (
@@ -39,9 +37,9 @@ export default function AdminLoginPage({ onNavigate }) {
 
         <div className="admin-login-header">
           <div className="admin-login-icon">
-            <GraduationCap size={32} />
+            <img src="/logo.png" alt="Logo POLTEKWIM" style={{ width: '48px', height: '48px', objectFit: 'contain' }} />
           </div>
-          <h2>Panel Admin POLWIM</h2>
+          <h2>Panel Admin POLTEKWIM</h2>
           <p>Politeknik Wahdah Islamiyah Makassar</p>
         </div>
 
@@ -97,14 +95,6 @@ export default function AdminLoginPage({ onNavigate }) {
             {loading ? 'Memproses...' : 'Masuk ke Panel Admin'}
           </button>
         </form>
-
-        <div className="admin-login-demo-box">
-          <div className="flex items-center gap-2 text-teal font-semibold mb-1">
-            <ShieldCheck size={16} />
-            <span>Kredensial Demo:</span>
-          </div>
-          <p>Username: <code>admin</code> | Password: <code>admin123</code></p>
-        </div>
       </div>
     </div>
   )

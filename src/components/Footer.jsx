@@ -16,10 +16,10 @@ export default function Footer({ onNavigate }) {
           <div className="footer-col">
             <div className="footer-brand">
               <div className="footer-logo">
-                <GraduationCap size={24} />
+                <img src="/logo.png" alt="Logo POLTEKWIM" style={{ width: '40px', height: '40px', objectFit: 'contain' }} />
               </div>
               <div>
-                <h3 className="footer-brand-name">POLWIM</h3>
+                <h3 className="footer-brand-name">POLTEKWIM</h3>
                 <p className="footer-brand-sub">Politeknik Wahdah Islamiyah Makassar</p>
               </div>
             </div>
@@ -141,15 +141,12 @@ export default function Footer({ onNavigate }) {
         }
 
         .footer-logo {
-          width: 44px;
-          height: 44px;
-          border-radius: var(--radius-lg);
-          background: linear-gradient(135deg, var(--teal-500), var(--teal-400));
+          width: 40px;
+          height: 40px;
           display: flex;
           align-items: center;
           justify-content: center;
-          color: white;
-          flex-shrink: 0;
+          margin-bottom: var(--space-4);
         }
 
         .footer-brand-name {

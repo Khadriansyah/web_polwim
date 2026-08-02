@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const prisma = require('../prismaClient');
+const verifyToken = require('../middleware/authMiddleware');
 
 // GET all dosen
 router.get('/', async (req, res) => {
@@ -29,7 +30,7 @@ router.get('/:id', async (req, res) => {
 });
 
 // POST new dosen
-router.post('/', async (req, res) => {
+router.post('/', verifyToken, async (req, res) => {
   try {
     const { nama, gelar, prodi, jabatan, email, bio, foto, bidangKeahlian } = req.body;
 
@@ -61,7 +62,7 @@ router.post('/', async (req, res) => {
 });
 
 // PUT update dosen
-router.put('/:id', async (req, res) => {
+router.put('/:id', verifyToken, async (req, res) => {
   try {
     const id = parseInt(req.params.id);
     const { nama, gelar, prodi, jabatan, email, bio, foto, bidangKeahlian } = req.body;
@@ -95,7 +96,7 @@ router.put('/:id', async (req, res) => {
 });
 
 // DELETE dosen
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', verifyToken, async (req, res) => {
   try {
     const id = parseInt(req.params.id);
     await prisma.dosen.delete({ where: { id } });

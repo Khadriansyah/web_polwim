@@ -24,7 +24,7 @@ export default function TentangKamiPage() {
             </div>
             <div className="tentang-visual animate-fade-in-up delay-2">
               <div className="tentang-image img-placeholder img-placeholder-dark" style={{ height: '350px', borderRadius: 'var(--radius-xl)' }}>
-                <span>Kampus POLWIM</span>
+                <span>Kampus POLTEKWIM</span>
               </div>
               <div className="tentang-facts">
                 {[

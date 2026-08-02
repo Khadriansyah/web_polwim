@@ -25,7 +25,7 @@ export default function AdminBeritaPage() {
     judul: '',
     kategori: 'Akademik',
     tanggal: new Date().toISOString().split('T')[0],
-    penulis: 'Admin POLWIM',
+    penulis: 'Admin POLTEKWIM',
     ringkasan: '',
     konten: '',
     gambar: '',
@@ -41,7 +41,7 @@ export default function AdminBeritaPage() {
       judul: '',
       kategori: 'Akademik',
       tanggal: new Date().toISOString().split('T')[0],
-      penulis: 'Admin POLWIM',
+      penulis: 'Admin POLTEKWIM',
       ringkasan: '',
       konten: '',
       gambar: '',
@@ -60,7 +60,7 @@ export default function AdminBeritaPage() {
       judul: item.judul || '',
       kategori: item.kategori || 'Akademik',
       tanggal: item.tanggal || '',
-      penulis: item.penulis || 'Admin POLWIM',
+      penulis: item.penulis || 'Admin POLTEKWIM',
       ringkasan: item.ringkasan || '',
       konten: item.konten || item.ringkasan || '',
       gambar: item.gambar || '',
@@ -101,7 +101,7 @@ export default function AdminBeritaPage() {
       <div className="admin-page-header">
         <div>
           <h1 className="admin-page-title">Manajemen Berita & Pengumuman</h1>
-          <p className="admin-page-subtitle">Buat, edit, dan kelola artikel berita kampus POLWIM</p>
+          <p className="admin-page-subtitle">Buat, edit, dan kelola artikel berita kampus POLTEKWIM</p>
         </div>
         <button className="btn btn-primary" onClick={openCreateModal}>
           <Plus size={18} />

@@ -67,91 +67,91 @@ export const programStudi = [
 export const dosenList = [
   {
     id: 1, nama: 'Dr. Ahmad Fauzan', gelar: 'S.T., M.T., Ph.D.', prodi: 'TRKJ',
-    jabatan: 'Direktur', email: 'ahmad.fauzan@polwim.ac.id',
+    jabatan: 'Direktur', email: 'ahmad.fauzan@poltekwim.ac.id',
     bio: 'Pakar jaringan komputer dengan pengalaman lebih dari 15 tahun di bidang teknologi informasi dan keamanan siber. Aktif dalam penelitian terapan dan pengembangan kurikulum berbasis industri.',
     bidangKeahlian: ['Jaringan Komputer', 'Keamanan Siber', 'Cloud Computing']
   },
   {
     id: 2, nama: 'Ir. Siti Rahmawati', gelar: 'S.E., M.Ak.', prodi: 'ALKS',
-    jabatan: 'Wakil Direktur I (Akademik)', email: 'siti.rahmawati@polwim.ac.id',
+    jabatan: 'Wakil Direktur I (Akademik)', email: 'siti.rahmawati@poltekwim.ac.id',
     bio: 'Akademisi berpengalaman di bidang akuntansi syariah dengan fokus penelitian pada tata kelola keuangan lembaga keuangan syariah.',
     bidangKeahlian: ['Akuntansi Syariah', 'Audit Syariah', 'Fiqh Muamalah']
   },
   {
     id: 3, nama: 'H. Muhammad Rizal', gelar: 'S.E., M.M.', prodi: 'MKSP',
-    jabatan: 'Wakil Direktur II (Keuangan & Umum)', email: 'muhammad.rizal@polwim.ac.id',
+    jabatan: 'Wakil Direktur II (Keuangan & Umum)', email: 'muhammad.rizal@poltekwim.ac.id',
     bio: 'Praktisi keuangan publik dengan latar belakang di pemerintahan daerah. Berpengalaman dalam pengelolaan anggaran dan pelaporan keuangan sektor publik.',
     bidangKeahlian: ['Keuangan Publik', 'Manajemen Anggaran', 'Tata Kelola Pemerintahan']
   },
   {
     id: 4, nama: 'Ustadz Abdurrahman', gelar: 'Lc., M.A.', prodi: 'ALKS',
-    jabatan: 'Wakil Direktur III (Kemahasiswaan)', email: 'abdurrahman@polwim.ac.id',
+    jabatan: 'Wakil Direktur III (Kemahasiswaan)', email: 'abdurrahman@poltekwim.ac.id',
     bio: 'Lulusan universitas di Timur Tengah yang aktif dalam pembinaan karakter mahasiswa dan kegiatan dakwah kampus.',
     bidangKeahlian: ['Studi Islam', 'Fiqh Muamalah', 'Pembinaan Karakter']
   },
   {
     id: 5, nama: 'Andi Pratama', gelar: 'S.Kom., M.Cs.', prodi: 'TRKJ',
-    jabatan: 'Kepala Program Studi TRKJ', email: 'andi.pratama@polwim.ac.id',
+    jabatan: 'Kepala Program Studi TRKJ', email: 'andi.pratama@poltekwim.ac.id',
     bio: 'Spesialis di bidang pemrograman dan pengembangan perangkat lunak. Aktif dalam sertifikasi profesional IT dan pengembangan kurikulum berbasis kompetensi.',
     bidangKeahlian: ['Pemrograman', 'Basis Data', 'Rekayasa Perangkat Lunak']
   },
   {
     id: 6, nama: 'Hj. Fatimah Azzahra', gelar: 'S.E., M.Si.', prodi: 'ALKS',
-    jabatan: 'Kepala Program Studi ALKS', email: 'fatimah.azzahra@polwim.ac.id',
+    jabatan: 'Kepala Program Studi ALKS', email: 'fatimah.azzahra@poltekwim.ac.id',
     bio: 'Dosen senior akuntansi dengan keahlian di bidang akuntansi keuangan dan perpajakan. Berpengalaman sebagai auditor di kantor akuntan publik.',
     bidangKeahlian: ['Akuntansi Keuangan', 'Perpajakan', 'Auditing']
   },
   {
     id: 7, nama: 'Muh. Ikhsan Baharuddin', gelar: 'S.E., M.E.', prodi: 'MKSP',
-    jabatan: 'Kepala Program Studi MKSP', email: 'ikhsan.baharuddin@polwim.ac.id',
+    jabatan: 'Kepala Program Studi MKSP', email: 'ikhsan.baharuddin@poltekwim.ac.id',
     bio: 'Ekonom yang fokus pada kebijakan fiskal dan manajemen keuangan daerah. Aktif dalam penelitian kolaboratif dengan pemerintah daerah.',
     bidangKeahlian: ['Ekonomi Publik', 'Kebijakan Fiskal', 'Manajemen Keuangan Daerah']
   },
   {
     id: 8, nama: 'Nurhidayah', gelar: 'S.Kom., M.T.I.', prodi: 'TRKJ',
-    jabatan: 'Dosen Tetap', email: 'nurhidayah@polwim.ac.id',
+    jabatan: 'Dosen Tetap', email: 'nurhidayah@poltekwim.ac.id',
     bio: 'Peneliti aktif di bidang kecerdasan buatan dan analisis data. Memiliki sertifikasi di bidang data science dan machine learning.',
     bidangKeahlian: ['Kecerdasan Buatan', 'Data Science', 'Machine Learning']
   },
   {
     id: 9, nama: 'Arif Setiawan', gelar: 'S.Kom., M.Kom.', prodi: 'TRKJ',
-    jabatan: 'Dosen Tetap', email: 'arif.setiawan@polwim.ac.id',
+    jabatan: 'Dosen Tetap', email: 'arif.setiawan@poltekwim.ac.id',
     bio: 'Spesialis jaringan dan infrastruktur IT. Pemegang sertifikasi Cisco (CCNA, CCNP) dan aktif sebagai trainer di program sertifikasi.',
     bidangKeahlian: ['Jaringan Komputer', 'Infrastruktur IT', 'Cisco Networking']
   },
   {
     id: 10, nama: 'Dewi Safitri', gelar: 'S.T., M.Eng.', prodi: 'TRKJ',
-    jabatan: 'Dosen Tetap', email: 'dewi.safitri@polwim.ac.id',
+    jabatan: 'Dosen Tetap', email: 'dewi.safitri@poltekwim.ac.id',
     bio: 'Ahli di bidang sistem embedded dan Internet of Things (IoT). Aktif mengembangkan prototipe perangkat IoT untuk kebutuhan industri.',
     bidangKeahlian: ['Sistem Embedded', 'IoT', 'Elektronika Digital']
   },
   {
     id: 11, nama: 'Hasan Basri', gelar: 'S.E., M.Ak.', prodi: 'ALKS',
-    jabatan: 'Dosen Tetap', email: 'hasan.basri@polwim.ac.id',
+    jabatan: 'Dosen Tetap', email: 'hasan.basri@poltekwim.ac.id',
     bio: 'Praktisi akuntansi dengan pengalaman di lembaga keuangan syariah. Mengajar mata kuliah akuntansi biaya dan manajemen keuangan.',
     bidangKeahlian: ['Akuntansi Biaya', 'Manajemen Keuangan', 'Perbankan Syariah']
   },
   {
     id: 12, nama: 'Rahmadani', gelar: 'S.E., M.Si.', prodi: 'ALKS',
-    jabatan: 'Dosen Tetap', email: 'rahmadani@polwim.ac.id',
+    jabatan: 'Dosen Tetap', email: 'rahmadani@poltekwim.ac.id',
     bio: 'Spesialis di bidang ekonomi Islam dan sistem keuangan syariah. Aktif menulis jurnal ilmiah tentang perkembangan ekonomi syariah di Indonesia.',
     bidangKeahlian: ['Ekonomi Islam', 'Sistem Keuangan Syariah', 'Metodologi Penelitian']
   },
   {
     id: 13, nama: 'Syamsuddin', gelar: 'S.IP., M.Si.', prodi: 'MKSP',
-    jabatan: 'Dosen Tetap', email: 'syamsuddin@polwim.ac.id',
+    jabatan: 'Dosen Tetap', email: 'syamsuddin@poltekwim.ac.id',
     bio: 'Akademisi dengan latar belakang administrasi publik. Berpengalaman dalam pelatihan tata kelola keuangan untuk pemerintah daerah.',
     bidangKeahlian: ['Administrasi Publik', 'Good Governance', 'Kebijakan Publik']
   },
   {
     id: 14, nama: 'Aisyah Amini', gelar: 'S.E., M.M.', prodi: 'MKSP',
-    jabatan: 'Dosen Tetap', email: 'aisyah.amini@polwim.ac.id',
+    jabatan: 'Dosen Tetap', email: 'aisyah.amini@poltekwim.ac.id',
     bio: 'Dosen dengan fokus pada manajemen sumber daya manusia di sektor publik. Aktif dalam pelatihan peningkatan kapasitas aparatur sipil negara.',
     bidangKeahlian: ['Manajemen SDM', 'Organisasi Publik', 'Perencanaan Strategis']
   },
   {
     id: 15, nama: 'Zulkifli Rahman', gelar: 'S.Kom., M.T.', prodi: 'TRKJ',
-    jabatan: 'Dosen Tetap', email: 'zulkifli.rahman@polwim.ac.id',
+    jabatan: 'Dosen Tetap', email: 'zulkifli.rahman@poltekwim.ac.id',
     bio: 'Ahli keamanan informasi dan digital forensik. Memiliki sertifikasi CEH dan aktif sebagai konsultan keamanan siber.',
     bidangKeahlian: ['Keamanan Informasi', 'Digital Forensik', 'Ethical Hacking']
   }
@@ -162,23 +162,23 @@ export const strukturOrganisasi = [
   {
     level: 0,
     data: [
-      { nama: 'Dr. Ahmad Fauzan, S.T., M.T., Ph.D.', jabatan: 'Direktur' }
+      { nama: 'Dr. Iskandar Kato, S.T.P., M.Si.', jabatan: 'Direktur' }
     ]
   },
   {
     level: 1,
     data: [
-      { nama: 'Ir. Siti Rahmawati, S.E., M.Ak.', jabatan: 'Wakil Direktur I (Akademik)' },
-      { nama: 'H. Muhammad Rizal, S.E., M.M.', jabatan: 'Wakil Direktur II (Keuangan & Umum)' },
-      { nama: 'Ustadz Abdurrahman, Lc., M.A.', jabatan: 'Wakil Direktur III (Kemahasiswaan)' }
+      { nama: 'Ir. Ansar Mangka, M.SP.', jabatan: 'Wakil Direktur I (Akademik & Kemahasiswaan)' },
+      { nama: 'Bayu Taufik Possumah, M.A., ph.D.', jabatan: 'Wakil Direktur II (Keuangan & Umum)' },
+
     ]
   },
   {
     level: 2,
     data: [
-      { nama: 'Andi Pratama, S.Kom., M.Cs.', jabatan: 'Kaprodi TRKJ', prodi: 'TRKJ' },
-      { nama: 'Hj. Fatimah Azzahra, S.E., M.Si.', jabatan: 'Kaprodi ALKS', prodi: 'ALKS' },
-      { nama: 'Muh. Ikhsan Baharuddin, S.E., M.E.', jabatan: 'Kaprodi MKSP', prodi: 'MKSP' }
+      { nama: 'Ayu Angreini, S.Tr.T., M.Kom.', jabatan: 'Kaprodi TRKJ', prodi: 'TRKJ' },
+      { nama: 'Muliadin, S.E., Ak., M.Ak.', jabatan: 'Kaprodi ALKS', prodi: 'ALKS' },
+      { nama: 'Eva Afriana Hamka, S.M., M.M.', jabatan: 'Kaprodi MKSP', prodi: 'MKSP' }
     ]
   }
 ];
@@ -187,17 +187,17 @@ export const strukturOrganisasi = [
 export const beritaList = [
   {
     id: 1,
-    judul: 'Polwim Raih Akreditasi "Baik" untuk Seluruh Program Studi',
+    judul: 'Poltekwim Raih Akreditasi "Baik" untuk Seluruh Program Studi',
     ringkasan: 'Politeknik Wahdah Islamiyah Makassar berhasil meraih akreditasi "Baik" dari BAN-PT untuk ketiga program studi yang diselenggarakan.',
-    konten: `Politeknik Wahdah Islamiyah Makassar (POLWIM) dengan bangga mengumumkan bahwa seluruh program studi yang diselenggarakan telah berhasil meraih akreditasi "Baik" dari Badan Akreditasi Nasional Perguruan Tinggi (BAN-PT).\n\nPencapaian ini merupakan bukti komitmen institusi dalam menjaga dan meningkatkan mutu pendidikan vokasi yang diselenggarakan. Ketiga program studi — Teknologi Rekayasa Komputer dan Jaringan (TRKJ), Akuntansi Lembaga Keuangan Syariah (ALKS), dan Manajemen Keuangan Sektor Publik (MKSP) — masing-masing telah memenuhi standar mutu yang ditetapkan.\n\n"Akreditasi ini adalah hasil kerja keras seluruh civitas akademika. Kami akan terus berinovasi dan meningkatkan kualitas pendidikan untuk menghasilkan lulusan yang kompeten dan berakhlak mulia," ujar Direktur POLWIM, Dr. Ahmad Fauzan.`,
+    konten: `Politeknik Wahdah Islamiyah Makassar (POLTEKWIM) dengan bangga mengumumkan bahwa seluruh program studi yang diselenggarakan telah berhasil meraih akreditasi "Baik" dari Badan Akreditasi Nasional Perguruan Tinggi (BAN-PT).\n\nPencapaian ini merupakan bukti komitmen institusi dalam menjaga dan meningkatkan mutu pendidikan vokasi yang diselenggarakan. Ketiga program studi — Teknologi Rekayasa Komputer dan Jaringan (TRKJ), Akuntansi Lembaga Keuangan Syariah (ALKS), dan Manajemen Keuangan Sektor Publik (MKSP) — masing-masing telah memenuhi standar mutu yang ditetapkan.\n\n"Akreditasi ini adalah hasil kerja keras seluruh civitas akademika. Kami akan terus berinovasi dan meningkatkan kualitas pendidikan untuk menghasilkan lulusan yang kompeten dan berakhlak mulia," ujar Direktur POLTEKWIM, Dr. Ahmad Fauzan.`,
     kategori: 'Akademik',
     tanggal: '2026-07-25',
-    penulis: 'Humas POLWIM'
+    penulis: 'Humas POLTEKWIM'
   },
   {
     id: 2,
     judul: 'Pendaftaran Mahasiswa Baru Gelombang II Tahun Akademik 2026/2027 Dibuka',
-    ringkasan: 'POLWIM membuka pendaftaran mahasiswa baru gelombang kedua untuk tahun akademik 2026/2027 dengan berbagai keringanan biaya.',
+    ringkasan: 'POLTEKWIM membuka pendaftaran mahasiswa baru gelombang kedua untuk tahun akademik 2026/2027 dengan berbagai keringanan biaya.',
     konten: `Politeknik Wahdah Islamiyah Makassar membuka pendaftaran mahasiswa baru gelombang II untuk tahun akademik 2026/2027. Pendaftaran dibuka mulai 1 Agustus hingga 30 September 2026.\n\nPada gelombang ini, calon mahasiswa dapat mendaftar melalui jalur reguler dengan berbagai keringanan biaya pendidikan. Tersedia juga program beasiswa bagi mahasiswa berprestasi dan dari keluarga kurang mampu.\n\nUntuk informasi lengkap mengenai persyaratan dan prosedur pendaftaran, silakan kunjungi halaman PMB di website kami atau hubungi panitia PMB di nomor yang tertera.`,
     kategori: 'Pengumuman',
     tanggal: '2026-07-20',
@@ -216,34 +216,34 @@ export const beritaList = [
     id: 4,
     judul: 'Mahasiswa ALKS Juara 1 Lomba Akuntansi Syariah Tingkat Nasional',
     ringkasan: 'Tim mahasiswa program studi ALKS berhasil meraih juara pertama dalam kompetisi akuntansi syariah tingkat nasional.',
-    konten: `Kabar membanggakan datang dari tim mahasiswa program studi Akuntansi Lembaga Keuangan Syariah (ALKS) yang berhasil meraih juara pertama dalam Kompetisi Akuntansi Syariah Nasional 2026 yang diselenggarakan di Jakarta.\n\nTim yang terdiri dari 3 mahasiswa ini berhasil mengalahkan peserta dari 45 perguruan tinggi lainnya di seluruh Indonesia. Kompetisi ini menguji kemampuan peserta dalam analisis kasus akuntansi syariah, penyusunan laporan keuangan lembaga keuangan syariah, dan presentasi solusi.\n\n"Prestasi ini membuktikan kualitas pendidikan di POLWIM, khususnya program studi ALKS, sudah setara dengan perguruan tinggi terkemuka lainnya," kata Kaprodi ALKS, Hj. Fatimah Azzahra.`,
+    konten: `Kabar membanggakan datang dari tim mahasiswa program studi Akuntansi Lembaga Keuangan Syariah (ALKS) yang berhasil meraih juara pertama dalam Kompetisi Akuntansi Syariah Nasional 2026 yang diselenggarakan di Jakarta.\n\nTim yang terdiri dari 3 mahasiswa ini berhasil mengalahkan peserta dari 45 perguruan tinggi lainnya di seluruh Indonesia. Kompetisi ini menguji kemampuan peserta dalam analisis kasus akuntansi syariah, penyusunan laporan keuangan lembaga keuangan syariah, dan presentasi solusi.\n\n"Prestasi ini membuktikan kualitas pendidikan di POLTEKWIM, khususnya program studi ALKS, sudah setara dengan perguruan tinggi terkemuka lainnya," kata Kaprodi ALKS, Hj. Fatimah Azzahra.`,
     kategori: 'Kemahasiswaan',
     tanggal: '2026-07-10',
-    penulis: 'Humas POLWIM'
+    penulis: 'Humas POLTEKWIM'
   },
   {
     id: 5,
     judul: 'MoU dengan Pemerintah Kota Makassar untuk Program Magang MKSP',
-    ringkasan: 'POLWIM menandatangani MoU dengan Pemkot Makassar untuk program magang mahasiswa MKSP di instansi pemerintahan.',
+    ringkasan: 'POLTEKWIM menandatangani MoU dengan Pemkot Makassar untuk program magang mahasiswa MKSP di instansi pemerintahan.',
     konten: `Politeknik Wahdah Islamiyah Makassar resmi menandatangani nota kesepahaman (MoU) dengan Pemerintah Kota Makassar untuk penyelenggaraan program magang bagi mahasiswa program studi Manajemen Keuangan Sektor Publik (MKSP).\n\nMelalui kerja sama ini, mahasiswa MKSP akan mendapat kesempatan magang langsung di berbagai instansi pemerintahan kota Makassar, termasuk Badan Pengelola Keuangan dan Aset Daerah (BPKAD), Badan Perencanaan Pembangunan Daerah (BAPPEDA), dan dinas-dinas terkait.\n\nProgram ini bertujuan memberikan pengalaman kerja nyata kepada mahasiswa di lingkungan pemerintahan, sehingga lulusan MKSP siap terjun langsung ke dunia kerja sektor publik.`,
     kategori: 'Akademik',
     tanggal: '2026-07-05',
-    penulis: 'Humas POLWIM'
+    penulis: 'Humas POLTEKWIM'
   },
   {
     id: 6,
-    judul: 'Wisuda Angkatan ke-5 POLWIM: 85 Lulusan Siap Berkarya',
+    judul: 'Wisuda Angkatan ke-5 POLTEKWIM: 85 Lulusan Siap Berkarya',
     ringkasan: 'Politeknik Wahdah Islamiyah Makassar meluluskan 85 mahasiswa dari tiga program studi pada wisuda angkatan ke-5.',
-    konten: `Politeknik Wahdah Islamiyah Makassar menggelar upacara wisuda angkatan ke-5 yang dihadiri oleh jajaran pimpinan, dosen, orang tua, dan tamu undangan. Sebanyak 85 wisudawan/wisudawati dari tiga program studi dinyatakan lulus.\n\nRincian lulusan: TRKJ sebanyak 35 orang, ALKS 28 orang, dan MKSP 22 orang. Lulusan terbaik diraih oleh mahasiswa TRKJ dengan IPK 3.95.\n\nDalam sambutannya, Direktur POLWIM menekankan pentingnya lulusan untuk terus mengembangkan kompetensi dan menjaga akhlak mulia di dunia kerja.`,
+    konten: `Politeknik Wahdah Islamiyah Makassar menggelar upacara wisuda angkatan ke-5 yang dihadiri oleh jajaran pimpinan, dosen, orang tua, dan tamu undangan. Sebanyak 85 wisudawan/wisudawati dari tiga program studi dinyatakan lulus.\n\nRincian lulusan: TRKJ sebanyak 35 orang, ALKS 28 orang, dan MKSP 22 orang. Lulusan terbaik diraih oleh mahasiswa TRKJ dengan IPK 3.95.\n\nDalam sambutannya, Direktur POLTEKWIM menekankan pentingnya lulusan untuk terus mengembangkan kompetensi dan menjaga akhlak mulia di dunia kerja.`,
     kategori: 'Akademik',
     tanggal: '2026-06-28',
-    penulis: 'Humas POLWIM'
+    penulis: 'Humas POLTEKWIM'
   },
   {
     id: 7,
     judul: 'Kajian Rutin Kampus: Etika Profesional dalam Perspektif Islam',
     ringkasan: 'Kampus menggelar kajian rutin bulanan dengan tema etika profesional dari perspektif ajaran Islam.',
-    konten: `Sebagai institusi pendidikan di bawah naungan Yayasan Wahdah Islamiyah, POLWIM rutin menyelenggarakan kajian Islam bulanan yang wajib diikuti seluruh civitas akademika.\n\nKajian bulan ini mengangkat tema "Etika Profesional dalam Perspektif Islam" yang disampaikan oleh Ustadz Abdurrahman, Lc., M.A. selaku Wakil Direktur III bidang Kemahasiswaan.\n\nKajian membahas prinsip-prinsip kerja profesional menurut ajaran Islam, termasuk amanah, itqan (kesempurnaan), dan ihsan dalam bekerja. Kegiatan ini merupakan bagian dari pembinaan karakter mahasiswa yang menjadi ciri khas pendidikan di POLWIM.`,
+    konten: `Sebagai institusi pendidikan di bawah naungan Yayasan Wahdah Islamiyah, POLTEKWIM rutin menyelenggarakan kajian Islam bulanan yang wajib diikuti seluruh civitas akademika.\n\nKajian bulan ini mengangkat tema "Etika Profesional dalam Perspektif Islam" yang disampaikan oleh Ustadz Abdurrahman, Lc., M.A. selaku Wakil Direktur III bidang Kemahasiswaan.\n\nKajian membahas prinsip-prinsip kerja profesional menurut ajaran Islam, termasuk amanah, itqan (kesempurnaan), dan ihsan dalam bekerja. Kegiatan ini merupakan bagian dari pembinaan karakter mahasiswa yang menjadi ciri khas pendidikan di POLTEKWIM.`,
     kategori: 'Kemahasiswaan',
     tanggal: '2026-06-20',
     penulis: 'Bidang Kemahasiswaan'
@@ -251,25 +251,25 @@ export const beritaList = [
   {
     id: 8,
     judul: 'Laboratorium Jaringan Baru Diresmikan dengan Perangkat Cisco',
-    ringkasan: 'POLWIM meresmikan laboratorium jaringan komputer baru yang dilengkapi perangkat Cisco untuk mendukung pembelajaran TRKJ.',
-    konten: `Program studi TRKJ kini memiliki laboratorium jaringan komputer baru yang dilengkapi dengan perangkat Cisco terbaru. Lab ini diresmikan oleh Direktur POLWIM dan dihadiri perwakilan dari Cisco Academy.\n\nLaboratorium ini dilengkapi dengan router, switch, access point, dan server yang memungkinkan mahasiswa praktik langsung membangun dan mengelola infrastruktur jaringan skala enterprise.\n\nDengan fasilitas ini, mahasiswa TRKJ dapat mempersiapkan diri untuk ujian sertifikasi Cisco (CCNA dan CCNP) yang menjadi standar kompetensi di industri IT.`,
+    ringkasan: 'POLTEKWIM meresmikan laboratorium jaringan komputer baru yang dilengkapi perangkat Cisco untuk mendukung pembelajaran TRKJ.',
+    konten: `Program studi TRKJ kini memiliki laboratorium jaringan komputer baru yang dilengkapi dengan perangkat Cisco terbaru. Lab ini diresmikan oleh Direktur POLTEKWIM dan dihadiri perwakilan dari Cisco Academy.\n\nLaboratorium ini dilengkapi dengan router, switch, access point, dan server yang memungkinkan mahasiswa praktik langsung membangun dan mengelola infrastruktur jaringan skala enterprise.\n\nDengan fasilitas ini, mahasiswa TRKJ dapat mempersiapkan diri untuk ujian sertifikasi Cisco (CCNA dan CCNP) yang menjadi standar kompetensi di industri IT.`,
     kategori: 'Akademik',
     tanggal: '2026-06-15',
     penulis: 'Prodi TRKJ'
   },
   {
     id: 9,
-    judul: 'Kegiatan Bakti Sosial Ramadhan oleh Mahasiswa POLWIM',
-    ringkasan: 'Mahasiswa POLWIM menggelar rangkaian kegiatan bakti sosial selama bulan Ramadhan di sekitar kampus.',
-    konten: `Dalam rangka bulan Ramadhan, mahasiswa POLWIM menggelar rangkaian kegiatan bakti sosial yang meliputi pembagian takjil gratis, santunan anak yatim, dan buka puasa bersama warga sekitar kampus.\n\nKegiatan yang diprakarsai oleh Badan Eksekutif Mahasiswa (BEM) ini diikuti oleh ratusan mahasiswa dari seluruh program studi. Selain bakti sosial, juga diadakan program pesantren kilat dan kajian-kajian keislaman.\n\n"Kegiatan ini adalah wujud pengabdian masyarakat mahasiswa dan bagian dari visi kampus untuk menghasilkan lulusan yang tidak hanya kompeten, tapi juga peduli terhadap sesama," jelas ketua BEM.`,
+    judul: 'Kegiatan Bakti Sosial Ramadhan oleh Mahasiswa POLTEKWIM',
+    ringkasan: 'Mahasiswa POLTEKWIM menggelar rangkaian kegiatan bakti sosial selama bulan Ramadhan di sekitar kampus.',
+    konten: `Dalam rangka bulan Ramadhan, mahasiswa POLTEKWIM menggelar rangkaian kegiatan bakti sosial yang meliputi pembagian takjil gratis, santunan anak yatim, dan buka puasa bersama warga sekitar kampus.\n\nKegiatan yang diprakarsai oleh Badan Eksekutif Mahasiswa (BEM) ini diikuti oleh ratusan mahasiswa dari seluruh program studi. Selain bakti sosial, juga diadakan program pesantren kilat dan kajian-kajian keislaman.\n\n"Kegiatan ini adalah wujud pengabdian masyarakat mahasiswa dan bagian dari visi kampus untuk menghasilkan lulusan yang tidak hanya kompeten, tapi juga peduli terhadap sesama," jelas ketua BEM.`,
     kategori: 'Kemahasiswaan',
     tanggal: '2026-06-01',
-    penulis: 'BEM POLWIM'
+    penulis: 'BEM POLTEKWIM'
   },
   {
     id: 10,
     judul: 'Seminar Nasional: Digitalisasi Keuangan Publik di Era 5.0',
-    ringkasan: 'POLWIM menggelar seminar nasional tentang transformasi digital dalam pengelolaan keuangan sektor publik.',
+    ringkasan: 'POLTEKWIM menggelar seminar nasional tentang transformasi digital dalam pengelolaan keuangan sektor publik.',
     konten: `Program studi MKSP menyelenggarakan seminar nasional bertema "Digitalisasi Keuangan Publik di Era Society 5.0" yang menghadirkan pembicara dari Kementerian Keuangan, BPK RI, dan akademisi dari berbagai perguruan tinggi.\n\nSeminar ini membahas tantangan dan peluang penerapan teknologi digital dalam pengelolaan keuangan negara dan daerah, termasuk e-budgeting, e-procurement, dan sistem pelaporan keuangan terintegrasi.\n\nAcara dihadiri oleh lebih dari 300 peserta dari kalangan mahasiswa, dosen, dan praktisi keuangan publik dari berbagai institusi di Sulawesi Selatan.`,
     kategori: 'Akademik',
     tanggal: '2026-05-20',
@@ -311,7 +311,7 @@ export const galeriAlbum = [
   {
     id: 3,
     judul: 'Bakti Sosial Ramadhan',
-    deskripsi: 'Rangkaian kegiatan bakti sosial mahasiswa POLWIM selama bulan Ramadhan.',
+    deskripsi: 'Rangkaian kegiatan bakti sosial mahasiswa POLTEKWIM selama bulan Ramadhan.',
     tanggal: '2026-06-01',
     jumlahFoto: 5,
     photos: [
@@ -354,7 +354,7 @@ export const galeriAlbum = [
 export const pmbInfo = {
   tahunAkademik: '2026/2027',
   gelombang: 'Gelombang II',
-  periode: '1 Agustus — 30 September 2026',
+  periode: '1 April — 30 Agustus 2026',
   jalurPendaftaran: [
     {
       nama: 'Jalur Reguler',
@@ -382,9 +382,9 @@ export const pmbInfo = {
     'Surat rekomendasi (untuk jalur beasiswa)'
   ],
   biaya: [
-    { prodi: 'TRKJ (D-IV)', pendaftaran: 'Rp 250.000', spp: 'Rp 3.500.000/semester', praktikum: 'Rp 500.000/semester' },
-    { prodi: 'ALKS (D-III)', pendaftaran: 'Rp 200.000', spp: 'Rp 3.000.000/semester', praktikum: 'Rp 300.000/semester' },
-    { prodi: 'MKSP (D-III)', pendaftaran: 'Rp 200.000', spp: 'Rp 3.000.000/semester', praktikum: 'Rp 300.000/semester' }
+    { prodi: 'TRKJ (D-IV)', pendaftaran: 'Rp 0', spp: 'Rp 2.500.000/semester', },
+    { prodi: 'ALKS (D-IV)', pendaftaran: 'Rp 0', spp: 'Rp 2.000.000/semester', },
+    { prodi: 'MKSP (D-IV)', pendaftaran: 'Rp 0', spp: 'Rp 2.000.000/semester', }
   ],
   alurPendaftaran: [
     { step: 1, judul: 'Registrasi Online', deskripsi: 'Isi formulir pendaftaran di website PMB atau datang langsung ke kampus' },
@@ -396,8 +396,8 @@ export const pmbInfo = {
   ],
   faq: [
     {
-      pertanyaan: 'Apakah ada program beasiswa di POLWIM?',
-      jawaban: 'Ya, POLWIM menyediakan beberapa jenis beasiswa, termasuk beasiswa prestasi akademik, beasiswa hafidz Al-Quran, dan beasiswa bagi mahasiswa dari keluarga kurang mampu. Informasi detail dapat ditanyakan ke panitia PMB.'
+      pertanyaan: 'Apakah ada program beasiswa di POLTEKWIM?',
+      jawaban: 'Ya, POLTEKWIM menyediakan beberapa jenis beasiswa, termasuk beasiswa prestasi akademik, beasiswa hafidz Al-Quran, dan beasiswa bagi mahasiswa dari keluarga kurang mampu. Informasi detail dapat ditanyakan ke panitia PMB.'
     },
     {
       pertanyaan: 'Bagaimana cara mendaftar?',
@@ -405,7 +405,7 @@ export const pmbInfo = {
     },
     {
       pertanyaan: 'Apakah lulusan SMK bisa mendaftar?',
-      jawaban: 'Tentu. POLWIM menerima lulusan dari semua jenis sekolah menengah: SMA, SMK, MA, dan sederajat. Tidak ada pembatasan jurusan asal.'
+      jawaban: 'Tentu. POLTEKWIM menerima lulusan dari semua jenis sekolah menengah: SMA, SMK, MA, dan sederajat. Tidak ada pembatasan jurusan asal.'
     },
     {
       pertanyaan: 'Kapan jadwal tes seleksi?',
@@ -413,7 +413,7 @@ export const pmbInfo = {
     },
     {
       pertanyaan: 'Apakah ada asrama mahasiswa?',
-      jawaban: 'Saat ini POLWIM belum menyediakan asrama. Namun, kampus dapat membantu mahasiswa dari luar daerah untuk mencari akomodasi di sekitar kampus dengan harga terjangkau.'
+      jawaban: 'Saat ini POLTEKWIM belum menyediakan asrama. Namun, kampus dapat membantu mahasiswa dari luar daerah untuk mencari akomodasi di sekitar kampus dengan harga terjangkau.'
     },
     {
       pertanyaan: 'Berapa lama masa studi?',
@@ -424,11 +424,11 @@ export const pmbInfo = {
 
 // --- Halaman Statis ---
 export const halamanStatis = {
-  sejarah: `Politeknik Wahdah Islamiyah Makassar (POLWIM) adalah institusi pendidikan tinggi vokasi yang didirikan oleh Yayasan Wahdah Islamiyah, sebuah organisasi Islam yang berpusat di Makassar, Sulawesi Selatan.
+  sejarah: `Politeknik Wahdah Islamiyah Makassar (POLTEKWIM) adalah institusi pendidikan tinggi vokasi yang didirikan oleh Yayasan Wahdah Islamiyah, sebuah organisasi Islam yang berpusat di Makassar, Sulawesi Selatan.
 
-Sebagai politeknik yang bernaung di bawah organisasi dakwah terkemuka, POLWIM mengedepankan integrasi antara keilmuan profesional dan nilai-nilai keislaman. Kampus ini hadir untuk menjawab kebutuhan tenaga kerja terampil yang tidak hanya kompeten secara teknis, tetapi juga memiliki karakter dan akhlak mulia berdasarkan ajaran Islam.
+Sebagai politeknik yang bernaung di bawah organisasi dakwah terkemuka, POLTEKWIM mengedepankan integrasi antara keilmuan profesional dan nilai-nilai keislaman. Kampus ini hadir untuk menjawab kebutuhan tenaga kerja terampil yang tidak hanya kompeten secara teknis, tetapi juga memiliki karakter dan akhlak mulia berdasarkan ajaran Islam.
 
-Dengan status sebagai perguruan tinggi swasta, POLWIM berkomitmen untuk terus berkembang dan berkontribusi dalam mencerdaskan kehidupan bangsa melalui pendidikan vokasi yang berkualitas.`,
+Dengan status sebagai perguruan tinggi swasta, POLTEKWIM berkomitmen untuk terus berkembang dan berkontribusi dalam mencerdaskan kehidupan bangsa melalui pendidikan vokasi yang berkualitas.`,
 
   visi: 'Menjadi politeknik unggulan yang menghasilkan lulusan profesional, kompeten, dan berakhlak mulia berdasarkan nilai-nilai Islam.',
 
@@ -450,24 +450,24 @@ Dengan status sebagai perguruan tinggi swasta, POLWIM berkomitmen untuk terus be
 
 // --- Kontak ---
 export const kontakInfo = {
-  alamat: 'Jl. Antang Raya No. 48, Kelurahan Manggala, Kecamatan Manggala, Kota Makassar, Sulawesi Selatan 90234',
-  telepon: '(0411) 881234',
-  whatsapp: '+62 852-4567-8901',
-  email: 'info@polwim.ac.id',
-  website: 'https://polwim.ac.id',
+  alamat: 'Jl. Inspeksi PAM Manggala (Samping IAI STIBA Makassar), Kota Makassar',
+  telepon: '082349502339',
+  whatsapp: '082349502339',
+  email: 'admin@poltekwim.ac.id',
+  website: 'https://poltekwim.ac.id',
   jamKerja: 'Senin — Jumat: 08:00 — 16:00 WITA',
   sosialMedia: {
-    instagram: 'https://instagram.com/polwim_official',
-    facebook: 'https://facebook.com/polwimmakassar',
-    youtube: 'https://youtube.com/@polwim',
-    tiktok: 'https://tiktok.com/@polwim'
+    instagram: 'https://instagram.com/poltekwim_official',
+    facebook: 'https://facebook.com/poltekwimmakassar',
+    youtube: 'https://youtube.com/@poltekwim',
+    tiktok: 'https://tiktok.com/@poltekwim'
   },
   sistemEksternal: [
     { nama: 'SIAKAD', url: '#', deskripsi: 'Sistem Informasi Akademik' },
     { nama: 'E-Learning', url: '#', deskripsi: 'Platform Pembelajaran Daring' },
     { nama: 'Perpustakaan', url: '#', deskripsi: 'Perpustakaan Digital' },
     { nama: 'Jurnal Ilmiah', url: '#', deskripsi: 'Portal Jurnal Ilmiah' },
-    { nama: 'PMB Online', url: '#', deskripsi: 'Pendaftaran Mahasiswa Baru' }
+    { nama: 'PMB Online', url: 'https://pmb.uwais.ac.id/', deskripsi: 'Pendaftaran Mahasiswa Baru' }
   ],
   koordinat: { lat: -5.177, lng: 119.487 }
 };
@@ -475,11 +475,11 @@ export const kontakInfo = {
 // --- Statistik Kampus ---
 export const statistikKampus = {
   programStudi: 3,
-  dosen: 21,
-  mahasiswaAktif: 295,
-  lulusan: 420,
+  dosen: 19,
+  mahasiswaAktif: 18,
+  lulusan: 0,
   akreditasi: 'Baik',
-  tahunBerdiri: 2019
+  tahunBerdiri: 2025
 };
 
 // --- Kategori Berita ---

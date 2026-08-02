@@ -6,7 +6,7 @@ export default function AdminDashboardPage({ onNavigate }) {
 
   const stats = [
     { label: 'Total Berita', value: beritaList.length, icon: Newspaper, color: '#0284c7', page: 'admin-berita' },
-    { label: 'Total Dosen', value: dosenList.length, icon: Users, color: '#0d9488', page: 'admin-dosen' },
+    { label: 'Total Dosen', value: dosenList.length, icon: Users, color: '#027d72', page: 'admin-dosen' },
     { label: 'Album Galeri', value: galeriAlbum.length, icon: ImageIcon, color: '#d97706', page: 'admin-galeri' },
     { label: 'Program Studi', value: programStudi.length, icon: GraduationCap, color: '#4f46e5', page: 'admin-prodi' },
   ]
@@ -18,7 +18,7 @@ export default function AdminDashboardPage({ onNavigate }) {
       <div className="admin-page-header">
         <div>
           <h1 className="admin-page-title">Dashboard Admin</h1>
-          <p className="admin-page-subtitle">Ringkasan aktivitas dan kelola informasi website POLWIM (polwim.ac.id)</p>
+          <p className="admin-page-subtitle">Ringkasan aktivitas dan kelola informasi website POLTEKWIM (poltekwim.ac.id)</p>
         </div>
         <button className="btn btn-outline" onClick={() => onNavigate('beranda')}>
           <Globe size={16} />

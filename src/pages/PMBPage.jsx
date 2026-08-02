@@ -35,10 +35,10 @@ export default function PMBPage({ onNavigate }) {
             Penerimaan<br />Mahasiswa Baru
           </h1>
           <p className="pmb-hero-subtitle animate-fade-in-up delay-2">
-            Wujudkan masa depan profesionalmu bersama POLWIM. Pendaftaran periode {pmbInfo.periode}.
+            Wujudkan masa depan profesionalmu bersama POLTEKWIM. Pendaftaran periode {pmbInfo.periode}.
           </p>
           <div className="animate-fade-in-up delay-3">
-            <a href="#" className="btn btn-white btn-lg">
+            <a href="https://pmb.uwais.ac.id/" target="_blank" rel="noopener noreferrer" className="btn btn-white btn-lg">
               <ExternalLink size={18} />
               Daftar Online PMB
             </a>
@@ -70,7 +70,7 @@ export default function PMBPage({ onNavigate }) {
       {/* Alur Pendaftaran */}
       <section className="section section-alt">
         <div className="container">
-          <SectionTitle title="Alur Pendaftaran" subtitle="Langkah mudah untuk menjadi mahasiswa POLWIM" />
+          <SectionTitle title="Alur Pendaftaran" subtitle="Langkah mudah untuk menjadi mahasiswa POLTEKWIM" />
           <div className="alur-timeline">
             {pmbInfo.alurPendaftaran.map((step, i) => {
               const Icon = stepIcons[i] || ClipboardList
@@ -138,7 +138,7 @@ export default function PMBPage({ onNavigate }) {
       {/* FAQ */}
       <section className="section section-alt">
         <div className="container">
-          <SectionTitle title="Pertanyaan yang Sering Diajukan" subtitle="Temukan jawaban atas pertanyaan umum seputar PMB POLWIM" />
+          <SectionTitle title="Pertanyaan yang Sering Diajukan" subtitle="Temukan jawaban atas pertanyaan umum seputar PMB POLTEKWIM" />
           <div className="faq-list">
             {pmbInfo.faq.map((item, i) => (
               <div key={i} className={`faq-item ${openFaq === i ? 'faq-item-open' : ''} animate-fade-in-up delay-${(i % 3) + 1}`}>

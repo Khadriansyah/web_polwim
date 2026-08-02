@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const prisma = require('../prismaClient');
+const verifyToken = require('../middleware/authMiddleware');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
@@ -65,7 +66,7 @@ router.get('/:id', async (req, res) => {
 });
 
 // POST new berita (with optional image upload)
-router.post('/', upload.single('gambarFile'), async (req, res) => {
+router.post('/', verifyToken, upload.single('gambarFile'), async (req, res) => {
   try {
     const { judul, konten, gambar, kategori, statusPublish } = req.body;
 
@@ -92,7 +93,7 @@ router.post('/', upload.single('gambarFile'), async (req, res) => {
 });
 
 // PUT update berita (with optional image upload)
-router.put('/:id', upload.single('gambarFile'), async (req, res) => {
+router.put('/:id', verifyToken, upload.single('gambarFile'), async (req, res) => {
   try {
     const id = parseInt(req.params.id);
     const { judul, konten, gambar, kategori, statusPublish } = req.body;
@@ -134,7 +135,7 @@ router.put('/:id', upload.single('gambarFile'), async (req, res) => {
 });
 
 // DELETE berita
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', verifyToken, async (req, res) => {
   try {
     const id = parseInt(req.params.id);
 

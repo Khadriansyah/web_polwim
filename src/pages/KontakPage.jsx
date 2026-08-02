@@ -180,7 +180,7 @@ export default function KontakPage() {
               allowFullScreen=""
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Lokasi POLWIM"
+              title="Lokasi POLTEKWIM"
             ></iframe>
           </div>
         </div>

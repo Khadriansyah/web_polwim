@@ -87,7 +87,7 @@ export default function AdminDosenPage() {
       <div className="admin-page-header">
         <div>
           <h1 className="admin-page-title">Direktori Dosen & Staff</h1>
-          <p className="admin-page-subtitle">Kelola daftar tenaga pengajar dan struktural kampus POLWIM</p>
+          <p className="admin-page-subtitle">Kelola daftar tenaga pengajar dan struktural kampus POLTEKWIM</p>
         </div>
         <button className="btn btn-primary" onClick={openCreateModal}>
           <Plus size={18} />
@@ -270,7 +270,7 @@ export default function AdminDosenPage() {
                     <input
                       type="email"
                       className="form-control"
-                      placeholder="nama@polwim.ac.id"
+                      placeholder="nama@poltekwim.ac.id"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     />

@@ -149,7 +149,7 @@ export default function AdminStatisPage() {
         <form onSubmit={handleSaveVisiMisi} className="admin-card p-6">
           <h3 className="font-bold text-lg text-gray-900 mb-2">Visi, Misi & Tujuan Institusi</h3>
           <p className="text-xs text-gray-500 mb-6">
-            Kelola Visi utama, daftar poin Misi, dan Tujuan institusi POLWIM.
+            Kelola Visi utama, daftar poin Misi, dan Tujuan institusi POLTEKWIM.
           </p>
 
           <div className="form-group mb-6">

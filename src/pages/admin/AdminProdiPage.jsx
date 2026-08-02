@@ -74,7 +74,7 @@ export default function AdminProdiPage() {
       <div className="admin-page-header">
         <div>
           <h1 className="admin-page-title">Manajemen Program Studi</h1>
-          <p className="admin-page-subtitle">Kelola informasi jurusan dan program studi vokasi POLWIM</p>
+          <p className="admin-page-subtitle">Kelola informasi jurusan dan program studi vokasi POLTEKWIM</p>
         </div>
         <button className="btn btn-primary" onClick={openCreateModal}>
           <Plus size={18} />

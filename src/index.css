@@ -1,5 +1,5 @@
 /* ============================================
-   POLWIM Design System
+   POLTEKWIM Design System
    Politeknik Wahdah Islamiyah Makassar
    Primary: Teal | Font: Inter
    ============================================ */
@@ -7,17 +7,17 @@
 /* --- CSS Variables --- */
 :root {
   /* Teal Palette */
-  --teal-50: #f0fdfa;
-  --teal-100: #ccfbf1;
-  --teal-200: #99f6e4;
-  --teal-300: #5eead4;
-  --teal-400: #2dd4bf;
-  --teal-500: #14b8a6;
-  --teal-600: #0d9488;
-  --teal-700: #0f766e;
-  --teal-800: #115e59;
-  --teal-900: #134e4a;
-  --teal-950: #042f2e;
+  --teal-50: #edf9f8;
+  --teal-100: #d1f0ed;
+  --teal-200: #a6e1dc;
+  --teal-300: #73cac4;
+  --teal-400: #46aca5;
+  --teal-500: #269088;
+  --teal-600: #027d72;
+  --teal-700: #12645c;
+  --teal-800: #13504a;
+  --teal-900: #14423e;
+  --teal-950: #072624;
 
   /* Neutral */
   --gray-50: #f8fafc;
@@ -753,13 +753,9 @@ h1, h2, h3, h4, h5, h6 {
 .admin-brand-icon {
   width: 36px;
   height: 36px;
-  background: rgba(20, 184, 166, 0.2);
-  color: #2dd4bf;
-  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(45, 212, 191, 0.3);
 }
 
 .admin-sidebar-toggle-mobile {
@@ -1224,7 +1220,7 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1;
 }
 
-.badge-teal { background: #ccfbf1; color: #0f766e; }
+.badge-teal { background: #d1f0ed; color: #12645c; }
 .badge-emerald { background: #dcfce7; color: #15803d; }
 .badge-amber { background: #fef3c7; color: #b45309; }
 .badge-rose { background: #ffe4e6; color: #be123c; }
@@ -1443,9 +1439,6 @@ label.required::after {
 .admin-login-icon {
   width: 64px;
   height: 64px;
-  background: #ccfbf1;
-  color: #0d9488;
-  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1574,8 +1567,8 @@ label.required::after {
 .text-gray-500 { color: #6b7280; }
 .text-gray-600 { color: #4b5563; }
 .text-gray-900 { color: #111827; }
-.text-teal { color: #0d9488; }
-.text-teal-600 { color: #0d9488; }
+.text-teal { color: #027d72; }
+.text-teal-600 { color: #027d72; }
 .text-rose { color: #e11d48; }
 .text-rose-500 { color: #f43f5e; }
 .text-rose-600 { color: #e11d48; }
@@ -1584,7 +1577,7 @@ label.required::after {
 .text-emerald-600 { color: #059669; }
 
 .bg-blue-100 { background-color: #dbeafe; }
-.bg-teal-100 { background-color: #ccfbf1; }
+.bg-teal-100 { background-color: #d1f0ed; }
 .bg-amber-100 { background-color: #fef3c7; }
 .bg-emerald-100 { background-color: #d1fae5; }
 .bg-rose-100 { background-color: #ffe4e6; }

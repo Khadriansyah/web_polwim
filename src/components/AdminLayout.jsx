@@ -41,11 +41,11 @@ export default function AdminLayout({ children, activePage, onNavigate }) {
         <div className="admin-sidebar-header">
           <div className="admin-brand" onClick={() => onNavigate('admin-dashboard')} style={{ cursor: 'pointer' }}>
             <div className="admin-brand-icon">
-              <GraduationCap size={22} />
+              <img src="/logo.png" alt="Logo POLTEKWIM" style={{ width: '22px', height: '22px', objectFit: 'contain' }} />
             </div>
             <div className="admin-brand-text">
-              <span className="font-bold text-base block leading-tight">POLWIM Admin</span>
-              <span className="text-xs opacity-75 font-normal">polwim.ac.id</span>
+              <span className="font-bold text-base block leading-tight">POLTEKWIM Admin</span>
+              <span className="text-xs opacity-75 font-normal">poltekwim.ac.id</span>
             </div>
           </div>
           <button 

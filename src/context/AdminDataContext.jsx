@@ -7,6 +7,7 @@ const API_BASE = '/api'
 export function AdminDataProvider({ children }) {
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false)
   const [adminUser, setAdminUser] = useState(null)
+  const [authToken, setAuthToken] = useState(null)
 
   const [beritaList, setBeritaList] = useState([])
   const [dosenList, setDosenList] = useState([])
@@ -16,6 +17,38 @@ export function AdminDataProvider({ children }) {
   const [halamanStatis, setHalamanStatis] = useState({})
   const [kontakInfo, setKontakInfo] = useState({})
   const [statistikKampus, setStatistikKampus] = useState({})
+
+  // ==========================================
+  // Helper: get auth headers for protected requests
+  // ==========================================
+  const getAuthHeaders = (contentType) => {
+    const headers = {}
+    if (authToken) {
+      headers['Authorization'] = `Bearer ${authToken}`
+    }
+    if (contentType) {
+      headers['Content-Type'] = contentType
+    }
+    return headers
+  }
+
+  // ==========================================
+  // Restore session from localStorage on mount
+  // ==========================================
+  useEffect(() => {
+    const savedToken = localStorage.getItem('poltekwim_token')
+    const savedUser = localStorage.getItem('poltekwim_user')
+    if (savedToken && savedUser) {
+      try {
+        setAuthToken(savedToken)
+        setAdminUser(JSON.parse(savedUser))
+        setIsAdminLoggedIn(true)
+      } catch {
+        localStorage.removeItem('poltekwim_token')
+        localStorage.removeItem('poltekwim_user')
+      }
+    }
+  }, [])
 
   // ==========================================
   // FETCH ON MOUNT — Load all data from backend
@@ -111,24 +144,63 @@ export function AdminDataProvider({ children }) {
   }
 
   // ==========================================
-  // Autentikasi
+  // Autentikasi — via Backend API
   // ==========================================
-  const loginAdmin = (username, password) => {
-    if (username === 'admin' && password === 'admin123') {
-      setIsAdminLoggedIn(true)
-      setAdminUser({ name: 'Administrator', role: 'Super Admin', email: 'admin@polwim.ac.id' })
-      return { success: true }
+  const loginAdmin = async (username, password) => {
+    try {
+      const res = await fetch(`${API_BASE}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      })
+      const data = await res.json()
+
+      if (res.ok && data.success) {
+        setAuthToken(data.token)
+        setAdminUser(data.user)
+        setIsAdminLoggedIn(true)
+        localStorage.setItem('poltekwim_token', data.token)
+        localStorage.setItem('poltekwim_user', JSON.stringify(data.user))
+        return { success: true }
+      }
+
+      return { success: false, message: data.error || 'Login gagal.' }
+    } catch (err) {
+      console.error('Login error:', err)
+      return { success: false, message: 'Tidak dapat terhubung ke server.' }
     }
-    return { success: false, message: 'Username atau password salah (Gunakan: admin / admin123)' }
   }
 
   const logoutAdmin = () => {
     setIsAdminLoggedIn(false)
     setAdminUser(null)
+    setAuthToken(null)
+    localStorage.removeItem('poltekwim_token')
+    localStorage.removeItem('poltekwim_user')
+  }
+
+  const changePassword = async (currentPassword, newPassword) => {
+    try {
+      const res = await fetch(`${API_BASE}/auth/change-password`, {
+        method: 'POST',
+        headers: getAuthHeaders('application/json'),
+        body: JSON.stringify({ currentPassword, newPassword })
+      })
+      const data = await res.json()
+
+      if (res.ok && data.success) {
+        return { success: true, message: data.message }
+      }
+
+      return { success: false, message: data.error || 'Gagal mengubah password.' }
+    } catch (err) {
+      console.error('Change password error:', err)
+      return { success: false, message: 'Tidak dapat terhubung ke server.' }
+    }
   }
 
   // ==========================================
-  // CRUD Berita (already API-connected)
+  // CRUD Berita (API-connected + auth)
   // ==========================================
   const addBerita = async (item) => {
     try {
@@ -146,6 +218,7 @@ export function AdminDataProvider({ children }) {
 
       const res = await fetch(`${API_BASE}/berita`, {
         method: 'POST',
+        headers: getAuthHeaders(),
         body: formData
       })
       if (res.ok) {
@@ -174,6 +247,7 @@ export function AdminDataProvider({ children }) {
 
       const res = await fetch(`${API_BASE}/berita/${id}`, {
         method: 'PUT',
+        headers: getAuthHeaders(),
         body: formData
       })
       if (res.ok) {
@@ -185,7 +259,10 @@ export function AdminDataProvider({ children }) {
 
   const deleteBerita = async (id) => {
     try {
-      const res = await fetch(`${API_BASE}/berita/${id}`, { method: 'DELETE' })
+      const res = await fetch(`${API_BASE}/berita/${id}`, {
+        method: 'DELETE',
+        headers: getAuthHeaders()
+      })
       if (res.ok) {
         setBeritaList(prev => prev.filter(b => b.id !== id))
       }
@@ -193,13 +270,13 @@ export function AdminDataProvider({ children }) {
   }
 
   // ==========================================
-  // CRUD Dosen → API
+  // CRUD Dosen → API + auth
   // ==========================================
   const addDosen = async (item) => {
     try {
       const res = await fetch(`${API_BASE}/dosen`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders('application/json'),
         body: JSON.stringify(item)
       })
       if (res.ok) {
@@ -214,7 +291,7 @@ export function AdminDataProvider({ children }) {
     try {
       const res = await fetch(`${API_BASE}/dosen/${id}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders('application/json'),
         body: JSON.stringify(updatedFields)
       })
       if (res.ok) {
@@ -226,7 +303,10 @@ export function AdminDataProvider({ children }) {
 
   const deleteDosen = async (id) => {
     try {
-      const res = await fetch(`${API_BASE}/dosen/${id}`, { method: 'DELETE' })
+      const res = await fetch(`${API_BASE}/dosen/${id}`, {
+        method: 'DELETE',
+        headers: getAuthHeaders()
+      })
       if (res.ok) {
         setDosenList(prev => prev.filter(d => d.id !== id))
       }
@@ -234,13 +314,13 @@ export function AdminDataProvider({ children }) {
   }
 
   // ==========================================
-  // CRUD Galeri → API
+  // CRUD Galeri → API + auth
   // ==========================================
   const addGaleri = async (item) => {
     try {
       const res = await fetch(`${API_BASE}/galeri`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders('application/json'),
         body: JSON.stringify(item)
       })
       if (res.ok) {
@@ -255,7 +335,7 @@ export function AdminDataProvider({ children }) {
     try {
       const res = await fetch(`${API_BASE}/galeri/${id}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders('application/json'),
         body: JSON.stringify(updatedFields)
       })
       if (res.ok) {
@@ -267,7 +347,10 @@ export function AdminDataProvider({ children }) {
 
   const deleteGaleri = async (id) => {
     try {
-      const res = await fetch(`${API_BASE}/galeri/${id}`, { method: 'DELETE' })
+      const res = await fetch(`${API_BASE}/galeri/${id}`, {
+        method: 'DELETE',
+        headers: getAuthHeaders()
+      })
       if (res.ok) {
         setGaleriAlbum(prev => prev.filter(g => g.id !== id))
       }
@@ -275,13 +358,13 @@ export function AdminDataProvider({ children }) {
   }
 
   // ==========================================
-  // CRUD Program Studi → API
+  // CRUD Program Studi → API + auth
   // ==========================================
   const addProdi = async (item) => {
     try {
       const res = await fetch(`${API_BASE}/prodi`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders('application/json'),
         body: JSON.stringify(item)
       })
       if (res.ok) {
@@ -296,7 +379,7 @@ export function AdminDataProvider({ children }) {
     try {
       const res = await fetch(`${API_BASE}/prodi/${id}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders('application/json'),
         body: JSON.stringify(updatedFields)
       })
       if (res.ok) {
@@ -308,7 +391,10 @@ export function AdminDataProvider({ children }) {
 
   const deleteProdi = async (id) => {
     try {
-      const res = await fetch(`${API_BASE}/prodi/${id}`, { method: 'DELETE' })
+      const res = await fetch(`${API_BASE}/prodi/${id}`, {
+        method: 'DELETE',
+        headers: getAuthHeaders()
+      })
       if (res.ok) {
         setProgramStudi(prev => prev.filter(p => p.id !== id))
       }
@@ -316,7 +402,7 @@ export function AdminDataProvider({ children }) {
   }
 
   // ==========================================
-  // Update Halaman Statis & PMB → API
+  // Update Halaman Statis & PMB → API + auth
   // ==========================================
   const updateHalamanStatis = async (newStatis) => {
     try {
@@ -325,28 +411,28 @@ export function AdminDataProvider({ children }) {
       if (newStatis.sejarah !== undefined) {
         updates.push(fetch(`${API_BASE}/statis/sejarah`, {
           method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
+          headers: getAuthHeaders('application/json'),
           body: JSON.stringify({ judul: 'Sejarah', konten: newStatis.sejarah })
         }))
       }
       if (newStatis.visi !== undefined) {
         updates.push(fetch(`${API_BASE}/statis/visi`, {
           method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
+          headers: getAuthHeaders('application/json'),
           body: JSON.stringify({ judul: 'Visi', konten: newStatis.visi })
         }))
       }
       if (newStatis.misi !== undefined) {
         updates.push(fetch(`${API_BASE}/statis/misi`, {
           method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
+          headers: getAuthHeaders('application/json'),
           body: JSON.stringify({ judul: 'Misi', konten: newStatis.misi })
         }))
       }
       if (newStatis.tujuan !== undefined) {
         updates.push(fetch(`${API_BASE}/statis/tujuan`, {
           method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
+          headers: getAuthHeaders('application/json'),
           body: JSON.stringify({ judul: 'Tujuan', konten: newStatis.tujuan })
         }))
       }
@@ -361,7 +447,7 @@ export function AdminDataProvider({ children }) {
       const merged = { ...pmbInfo, ...newPmb }
       await fetch(`${API_BASE}/statis/pmb`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders('application/json'),
         body: JSON.stringify({ judul: 'Penerimaan Mahasiswa Baru', konten: merged })
       })
       setPmbInfo(merged)
@@ -369,7 +455,7 @@ export function AdminDataProvider({ children }) {
   }
 
   // ==========================================
-  // Update Pengaturan (Kontak & Statistik) → API
+  // Update Pengaturan (Kontak & Statistik) → API + auth
   // ==========================================
   const updateKontakInfo = async (newKontak) => {
     try {
@@ -387,7 +473,7 @@ export function AdminDataProvider({ children }) {
 
       await fetch(`${API_BASE}/pengaturan`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders('application/json'),
         body: JSON.stringify(payload)
       })
       setKontakInfo(prev => ({ ...prev, ...newKontak }))
@@ -407,7 +493,7 @@ export function AdminDataProvider({ children }) {
 
       await fetch(`${API_BASE}/pengaturan`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders('application/json'),
         body: JSON.stringify(payload)
       })
       setStatistikKampus(prev => ({ ...prev, ...newStats }))
@@ -420,6 +506,7 @@ export function AdminDataProvider({ children }) {
       adminUser,
       loginAdmin,
       logoutAdmin,
+      changePassword,
       
       beritaList,
       addBerita,

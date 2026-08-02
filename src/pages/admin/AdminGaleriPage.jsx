@@ -98,7 +98,7 @@ export default function AdminGaleriPage() {
       <div className="admin-page-header">
         <div>
           <h1 className="admin-page-title">Manajemen Galeri Kegiatan</h1>
-          <p className="admin-page-subtitle">Kelola album foto dan video dokumentasi kegiatan POLWIM</p>
+          <p className="admin-page-subtitle">Kelola album foto dan video dokumentasi kegiatan POLTEKWIM</p>
         </div>
         <button className="btn btn-primary" onClick={openCreateModal}>
           <Plus size={18} />
@@ -203,7 +203,7 @@ export default function AdminGaleriPage() {
                   <input
                     type="text"
                     className="form-control"
-                    placeholder="Contoh: Wisuda Angkatan V POLWIM"
+                    placeholder="Contoh: Wisuda Angkatan V POLTEKWIM"
                     value={formData.judul}
                     onChange={(e) => setFormData({ ...formData, judul: e.target.value })}
                     required
