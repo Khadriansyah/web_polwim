@@ -1,18 +1,22 @@
 const { PrismaClient } = require('@prisma/client');
-const { PrismaPg } = require('@prisma/adapter-pg');
+const { PrismaMariaDb } = require('@prisma/adapter-mariadb');
 
-const connectionString = process.env.DATABASE_URL;
-const adapter = new PrismaPg({ connectionString });
+const dbUrl = new URL(process.env.DATABASE_URL);
+const host = dbUrl.hostname === 'localhost' ? '127.0.0.1' : dbUrl.hostname;
 
-let prisma;
+const adapter = new PrismaMariaDb({
+  host: host,
+  user: decodeURIComponent(dbUrl.username),
+  password: decodeURIComponent(dbUrl.password),
+  database: dbUrl.pathname.slice(1),
+  port: Number(dbUrl.port) || 3306,
+  connectionLimit: 25,
+  connectTimeout: 10000,
+});
 
-if (process.env.NODE_ENV === 'production') {
-  prisma = new PrismaClient({ adapter });
-} else {
-  if (!global.prisma) {
-    global.prisma = new PrismaClient({ adapter });
-  }
-  prisma = global.prisma;
+if (!global.prisma) {
+  global.prisma = new PrismaClient({ adapter });
 }
 
-module.exports = prisma;
+module.exports = global.prisma;
+

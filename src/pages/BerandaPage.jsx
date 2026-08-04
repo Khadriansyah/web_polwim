@@ -1,22 +1,24 @@
 import {
   GraduationCap, Monitor, Calculator, Building2,
   ArrowRight, Users, BookOpen, Award, TrendingUp,
-  Star, ChevronRight, Calendar, Sparkles
+  Star, ChevronRight, Calendar, Sparkles, ExternalLink
 } from 'lucide-react'
 import SectionTitle from '../components/SectionTitle'
 import { programStudi as mockProdi, beritaList as mockBerita, statistikKampus as mockStats, galeriAlbum as mockGaleri } from '../data/mockData'
 import { useAdminData } from '../context/AdminDataContext'
 
 export default function BerandaPage({ onNavigate }) {
-  const { 
-    programStudi = mockProdi, 
-    beritaList = mockBerita, 
-    statistikKampus = mockStats, 
-    galeriAlbum = mockGaleri 
+  const {
+    programStudi = mockProdi,
+    beritaList = mockBerita,
+    statistikKampus = mockStats,
+    galeriAlbum = mockGaleri
   } = useAdminData()
 
   const latestNews = beritaList.slice(0, 3)
   const icons = { Monitor, Calculator, Building2 }
+  const defaultIcons = { TRKJ: Monitor, ALKS: Calculator, MKSP: Building2 }
+  const defaultColors = { TRKJ: '#3b82f6', ALKS: '#10b981', MKSP: '#f59e0b', DEFAULT: '#3b82f6' }
 
   return (
     <div className="beranda">
@@ -45,10 +47,11 @@ export default function BerandaPage({ onNavigate }) {
               Mencetak lulusan profesional, kompeten, dan berakhlak mulia melalui pendidikan vokasi berkualitas berdasarkan nilai-nilai Islam.
             </p>
             <div className="hero-actions animate-fade-in-up delay-3">
-              <button className="btn btn-white btn-lg" onClick={() => onNavigate('pmb')}>
+              <a href="https://pmb.uwais.ac.id" target="_blank" rel="noopener noreferrer" className="btn btn-white btn-lg">
                 <GraduationCap size={20} />
-                Daftar Sekarang
-              </button>
+                Daftar PMB
+                <ExternalLink size={18} />
+              </a>
               <button className="btn btn-outline btn-lg hero-btn-outline" onClick={() => onNavigate('tentang-kami')}>
                 Tentang Kami
                 <ArrowRight size={18} />
@@ -90,14 +93,15 @@ export default function BerandaPage({ onNavigate }) {
           />
           <div className="grid grid-3 prodi-grid">
             {programStudi.map((prodi, i) => {
-              const Icon = icons[prodi.icon] || BookOpen
+              const Icon = icons[prodi.icon] || defaultIcons[prodi.kode] || BookOpen
+              const prodiColor = prodi.color || defaultColors[prodi.kode] || defaultColors.DEFAULT
               return (
                 <div key={prodi.id} className={`prodi-card animate-fade-in-up delay-${i + 1}`} onClick={() => onNavigate('prodi')}>
-                  <div className="prodi-card-header" style={{ background: `linear-gradient(135deg, ${prodi.color}22, ${prodi.color}08)` }}>
-                    <div className="prodi-card-icon" style={{ background: prodi.color, color: 'white' }}>
+                  <div className="prodi-card-header" style={{ background: `linear-gradient(135deg, ${prodiColor}22, ${prodiColor}08)` }}>
+                    <div className="prodi-card-icon" style={{ background: prodiColor, color: 'white' }}>
                       <Icon size={28} />
                     </div>
-                    <span className="badge" style={{ background: `${prodi.color}18`, color: prodi.color }}>{prodi.jenjang}</span>
+                    <span className="badge" style={{ background: `${prodiColor}18`, color: prodiColor }}>{prodi.jenjang}</span>
                   </div>
                   <div className="prodi-card-body">
                     <span className="prodi-card-kode">{prodi.kode}</span>
@@ -173,10 +177,11 @@ export default function BerandaPage({ onNavigate }) {
             light
           />
           <div className="flex-center gap-4" style={{ flexWrap: 'wrap' }}>
-            <button className="btn btn-white btn-lg" onClick={() => onNavigate('pmb')}>
+            <a href="https://pmb.uwais.ac.id" target="_blank" rel="noopener noreferrer" className="btn btn-white btn-lg">
               <GraduationCap size={20} />
-              Daftar Sekarang
-            </button>
+              Daftar PMB Sekarang
+              <ExternalLink size={18} />
+            </a>
             <button className="btn btn-lg pmb-cta-btn" onClick={() => onNavigate('prodi')}>
               Lihat Program Studi <ArrowRight size={18} />
             </button>

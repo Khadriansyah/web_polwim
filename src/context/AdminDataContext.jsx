@@ -2,7 +2,7 @@ import { createContext, useContext, useState, useEffect } from 'react'
 
 const AdminDataContext = createContext()
 
-const API_BASE = '/api'
+const API_BASE = import.meta.env.VITE_API_URL || '/api'
 
 export function AdminDataProvider({ children }) {
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false)
@@ -129,14 +129,30 @@ export function AdminDataProvider({ children }) {
         }
         setKontakInfo(kontak)
 
-        // Reconstruct statistikKampus from statistik_* keys
+        // Reconstruct statistikKampus from statistik_* keys with fallback to DB counts
+        const prodiCount = data.statistik_programStudi !== undefined && data.statistik_programStudi !== ''
+          ? parseInt(data.statistik_programStudi)
+          : (programStudi.length || 3)
+
+        const dosenCount = data.statistik_dosen !== undefined && data.statistik_dosen !== ''
+          ? parseInt(data.statistik_dosen)
+          : (dosenList.length || 17)
+
+        const totalMahasiswa = data.statistik_mahasiswaAktif !== undefined && data.statistik_mahasiswaAktif !== ''
+          ? parseInt(data.statistik_mahasiswaAktif)
+          : (programStudi.reduce((acc, p) => acc + (p.jumlahMahasiswa || 0), 0) || 295)
+
+        const totalLulusan = data.statistik_lulusan !== undefined && data.statistik_lulusan !== ''
+          ? parseInt(data.statistik_lulusan)
+          : 0
+
         const stats = {
-          programStudi: parseInt(data.statistik_programStudi) || 0,
-          dosen: parseInt(data.statistik_dosen) || 0,
-          mahasiswaAktif: parseInt(data.statistik_mahasiswaAktif) || 0,
-          lulusan: parseInt(data.statistik_lulusan) || 0,
-          akreditasi: data.statistik_akreditasi || '',
-          tahunBerdiri: parseInt(data.statistik_tahunBerdiri) || 0
+          programStudi: isNaN(prodiCount) ? 3 : prodiCount,
+          dosen: isNaN(dosenCount) ? 17 : dosenCount,
+          mahasiswaAktif: isNaN(totalMahasiswa) ? 295 : totalMahasiswa,
+          lulusan: isNaN(totalLulusan) ? 0 : totalLulusan,
+          akreditasi: data.statistik_akreditasi || 'Baik',
+          tahunBerdiri: parseInt(data.statistik_tahunBerdiri) || 2025
         }
         setStatistikKampus(stats)
       }
@@ -500,6 +516,21 @@ export function AdminDataProvider({ children }) {
     } catch (err) { console.error('Failed to update statistik kampus', err) }
   }
 
+  // Dynamic statistics calculation from programStudi & dosenList:
+  const computedTotalMahasiswa = Array.isArray(programStudi) && programStudi.length > 0
+    ? programStudi.reduce((sum, p) => sum + (Number(p.jumlahMahasiswa) || 0), 0)
+    : (statistikKampus.mahasiswaAktif || 0);
+
+  const computedTotalProdi = Array.isArray(programStudi) && programStudi.length > 0
+    ? programStudi.length
+    : (statistikKampus.programStudi || 3);
+
+  const effectiveStatistikKampus = {
+    ...statistikKampus,
+    programStudi: computedTotalProdi,
+    mahasiswaAktif: computedTotalMahasiswa
+  };
+
   return (
     <AdminDataContext.Provider value={{
       isAdminLoggedIn,
@@ -537,7 +568,7 @@ export function AdminDataProvider({ children }) {
       kontakInfo,
       updateKontakInfo,
 
-      statistikKampus,
+      statistikKampus: effectiveStatistikKampus,
       updateStatistikKampus
     }}>
       {children}

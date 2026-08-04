@@ -104,9 +104,9 @@ export default function Navbar({ activePage, onNavigate }) {
 
           {/* CTA + Mobile Toggle */}
           <div className="navbar-actions">
-            <button className="btn btn-primary btn-sm navbar-cta" onClick={() => handleNav('pmb')}>
-              Daftar PMB
-            </button>
+            <a href="https://pmb.uwais.ac.id" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm navbar-cta">
+              Daftar PMB <ExternalLink size={14} />
+            </a>
             <button className="navbar-toggle" onClick={() => setMobileOpen(!mobileOpen)}>
               {mobileOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -168,9 +168,9 @@ export default function Navbar({ activePage, onNavigate }) {
               ))}
             </ul>
             <div className="mobile-menu-footer">
-              <button className="btn btn-primary btn-lg" style={{width: '100%'}} onClick={() => handleNav('pmb')}>
-                Daftar PMB Sekarang
-              </button>
+              <a href="https://pmb.uwais.ac.id" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg" style={{width: '100%', justifyContent: 'center', textAlign: 'center'}}>
+                Daftar PMB Sekarang <ExternalLink size={16} />
+              </a>
             </div>
           </div>
         </div>

@@ -466,8 +466,8 @@ export const kontakInfo = {
     { nama: 'SIAKAD', url: '#', deskripsi: 'Sistem Informasi Akademik' },
     { nama: 'E-Learning', url: '#', deskripsi: 'Platform Pembelajaran Daring' },
     { nama: 'Perpustakaan', url: '#', deskripsi: 'Perpustakaan Digital' },
-    { nama: 'Jurnal Ilmiah', url: '#', deskripsi: 'Portal Jurnal Ilmiah' },
-    { nama: 'PMB Online', url: 'https://pmb.uwais.ac.id/', deskripsi: 'Pendaftaran Mahasiswa Baru' }
+    { nama: 'Jurnal Ilmiah', url: 'https://journal.uwais.ac.id/', deskripsi: 'Portal Jurnal Ilmiah' },
+    { nama: 'PMB Online', url: 'https://pmb.uwais.ac.id', deskripsi: 'Pendaftaran Mahasiswa Baru' }
   ],
   koordinat: { lat: -5.177, lng: 119.487 }
 };

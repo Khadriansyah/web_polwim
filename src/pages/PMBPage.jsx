@@ -38,9 +38,10 @@ export default function PMBPage({ onNavigate }) {
             Wujudkan masa depan profesionalmu bersama POLTEKWIM. Pendaftaran periode {pmbInfo.periode}.
           </p>
           <div className="animate-fade-in-up delay-3">
-            <a href="https://pmb.uwais.ac.id/" target="_blank" rel="noopener noreferrer" className="btn btn-white btn-lg">
-              <ExternalLink size={18} />
+            <a href="https://pmb.uwais.ac.id" target="_blank" rel="noopener noreferrer" className="btn btn-white btn-lg">
+              <GraduationCap size={20} />
               Daftar Online PMB
+              <ExternalLink size={18} />
             </a>
           </div>
         </div>

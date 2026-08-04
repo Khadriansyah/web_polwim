@@ -1,10 +1,13 @@
-import { useState, useEffect } from 'react'
+import { useEffect } from 'react'
+import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { AdminDataProvider, useAdminData } from './context/AdminDataContext'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import AdminLayout from './components/AdminLayout'
+import SeoHead from './seo/SeoHead'
+import { usePageNavigate } from './hooks/usePageNavigate'
+import { pageIdFromPath } from './seo/routes'
 
-// Public Pages
 import BerandaPage from './pages/BerandaPage'
 import TentangKamiPage from './pages/TentangKamiPage'
 import VisiMisiPage from './pages/VisiMisiPage'
@@ -16,7 +19,6 @@ import BeritaPage from './pages/BeritaPage'
 import GaleriPage from './pages/GaleriPage'
 import KontakPage from './pages/KontakPage'
 
-// Admin Pages
 import AdminLoginPage from './pages/admin/AdminLoginPage'
 import AdminDashboardPage from './pages/admin/AdminDashboardPage'
 import AdminBeritaPage from './pages/admin/AdminBeritaPage'
@@ -26,108 +28,33 @@ import AdminProdiPage from './pages/admin/AdminProdiPage'
 import AdminStatisPage from './pages/admin/AdminStatisPage'
 import AdminPengaturanPage from './pages/admin/AdminPengaturanPage'
 
-function MainContent() {
-  const [activePage, setActivePage] = useState('beranda')
-  const { isAdminLoggedIn } = useAdminData()
-
+function ScrollToTop() {
+  const { pathname } = useLocation()
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [activePage])
+  }, [pathname])
+  return null
+}
 
-  const handleNavigate = (pageId) => {
-    setActivePage(pageId)
-  }
+function PublicLayout() {
+  const onNavigate = usePageNavigate()
+  const location = useLocation()
+  const activePage = pageIdFromPath(location.pathname)
 
-  // Apakah sedang di rute Admin?
-  const isAdminRoute = activePage.startsWith('admin-')
-
-  const renderAdminPage = () => {
-    switch (activePage) {
-      case 'admin-login':
-        return <AdminLoginPage onNavigate={handleNavigate} />
-      case 'admin-dashboard':
-        return <AdminDashboardPage onNavigate={handleNavigate} />
-      case 'admin-berita':
-        return <AdminBeritaPage />
-      case 'admin-galeri':
-        return <AdminGaleriPage />
-      case 'admin-dosen':
-        return <AdminDosenPage />
-      case 'admin-prodi':
-        return <AdminProdiPage />
-      case 'admin-statis':
-        return <AdminStatisPage />
-      case 'admin-pengaturan':
-        return <AdminPengaturanPage />
-      default:
-        return <AdminDashboardPage onNavigate={handleNavigate} />
-    }
-  }
-
-  const renderPublicPage = () => {
-    switch (activePage) {
-      case 'beranda':
-        return <BerandaPage onNavigate={handleNavigate} />
-      case 'tentang-kami':
-        return <TentangKamiPage onNavigate={handleNavigate} />
-      case 'visi-misi':
-        return <VisiMisiPage onNavigate={handleNavigate} />
-      case 'struktur-organisasi':
-        return <StrukturOrganisasiPage onNavigate={handleNavigate} />
-      case 'prodi':
-        return <ProdiPage onNavigate={handleNavigate} />
-      case 'dosen':
-        return <DosenPage onNavigate={handleNavigate} />
-      case 'pmb':
-        return <PMBPage onNavigate={handleNavigate} />
-      case 'berita':
-        return <BeritaPage onNavigate={handleNavigate} />
-      case 'galeri':
-        return <GaleriPage onNavigate={handleNavigate} />
-      case 'kontak':
-        return <KontakPage onNavigate={handleNavigate} />
-      default:
-        return <BerandaPage onNavigate={handleNavigate} />
-    }
-  }
-
-  // Jika mencoba akses admin tapi belum login
-  if (isAdminRoute && activePage !== 'admin-login' && !isAdminLoggedIn) {
-    return <AdminLoginPage onNavigate={handleNavigate} />
-  }
-
-  // Mode Admin Layout (jika sudah login dan bukan halaman login murni)
-  if (isAdminRoute && activePage !== 'admin-login') {
-    return (
-      <AdminLayout activePage={activePage} onNavigate={handleNavigate}>
-        {renderAdminPage()}
-      </AdminLayout>
-    )
-  }
-
-  // Mode Login Admin Murni
-  if (activePage === 'admin-login') {
-    return <AdminLoginPage onNavigate={handleNavigate} />
-  }
-
-  // Mode Publik
   return (
     <div className="app-container">
-      <Navbar activePage={activePage} onNavigate={handleNavigate} />
-      
+      <SeoHead />
+      <Navbar activePage={activePage} onNavigate={onNavigate} />
       <main className="main-content">
-        {renderPublicPage()}
+        <Outlet context={{ onNavigate }} />
       </main>
-      
-      <Footer onNavigate={handleNavigate} />
-      
+      <Footer onNavigate={onNavigate} />
       <style>{`
         .app-container {
           display: flex;
           flex-direction: column;
           min-height: 100vh;
         }
-        
         .main-content {
           flex: 1;
         }
@@ -136,10 +63,102 @@ function MainContent() {
   )
 }
 
+function PublicPage({ Page }) {
+  const onNavigate = usePageNavigate()
+  return <Page onNavigate={onNavigate} />
+}
+
+function RequireAdmin({ children }) {
+  const { isAdminLoggedIn } = useAdminData()
+  if (!isAdminLoggedIn) {
+    return <Navigate to="/admin/login" replace />
+  }
+  return children
+}
+
+function AdminShell() {
+  const onNavigate = usePageNavigate()
+  const location = useLocation()
+  const activePage = pageIdFromPath(location.pathname)
+
+  return (
+    <>
+      <SeoHead noindex />
+      <AdminLayout activePage={activePage} onNavigate={onNavigate}>
+        <Outlet />
+      </AdminLayout>
+    </>
+  )
+}
+
+function AdminLoginRoute() {
+  const onNavigate = usePageNavigate()
+  const { isAdminLoggedIn } = useAdminData()
+  if (isAdminLoggedIn) {
+    return <Navigate to="/admin" replace />
+  }
+  return (
+    <>
+      <SeoHead noindex title="Login Admin | POLTEKWIM" />
+      <AdminLoginPage onNavigate={onNavigate} />
+    </>
+  )
+}
+
+function AdminPage({ Page }) {
+  const onNavigate = usePageNavigate()
+  return <Page onNavigate={onNavigate} />
+}
+
+function AppRoutes() {
+  return (
+    <>
+      <ScrollToTop />
+      <Routes>
+        <Route element={<PublicLayout />}>
+          <Route index element={<PublicPage Page={BerandaPage} />} />
+          <Route path="tentang-kami" element={<PublicPage Page={TentangKamiPage} />} />
+          <Route path="visi-misi" element={<PublicPage Page={VisiMisiPage} />} />
+          <Route path="struktur-organisasi" element={<PublicPage Page={StrukturOrganisasiPage} />} />
+          <Route path="prodi" element={<PublicPage Page={ProdiPage} />} />
+          <Route path="dosen" element={<PublicPage Page={DosenPage} />} />
+          <Route path="pmb" element={<PublicPage Page={PMBPage} />} />
+          <Route path="berita" element={<PublicPage Page={BeritaPage} />} />
+          <Route path="berita/:id" element={<PublicPage Page={BeritaPage} />} />
+          <Route path="berita/:id/:slug" element={<PublicPage Page={BeritaPage} />} />
+          <Route path="galeri" element={<PublicPage Page={GaleriPage} />} />
+          <Route path="kontak" element={<PublicPage Page={KontakPage} />} />
+        </Route>
+
+        <Route path="admin/login" element={<AdminLoginRoute />} />
+
+        <Route
+          path="admin"
+          element={
+            <RequireAdmin>
+              <AdminShell />
+            </RequireAdmin>
+          }
+        >
+          <Route index element={<AdminPage Page={AdminDashboardPage} />} />
+          <Route path="berita" element={<AdminBeritaPage />} />
+          <Route path="galeri" element={<AdminGaleriPage />} />
+          <Route path="dosen" element={<AdminDosenPage />} />
+          <Route path="prodi" element={<AdminProdiPage />} />
+          <Route path="statis" element={<AdminStatisPage />} />
+          <Route path="pengaturan" element={<AdminPengaturanPage />} />
+        </Route>
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
+  )
+}
+
 export default function App() {
   return (
     <AdminDataProvider>
-      <MainContent />
+      <AppRoutes />
     </AdminDataProvider>
   )
 }

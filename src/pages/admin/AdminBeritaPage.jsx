@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Plus, Search, Edit2, Trash2, Eye, X, Newspaper, Check, Filter, Upload, ImageIcon } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { Plus, Search, Edit2, Trash2, Eye, X, Newspaper, Check, Filter, Upload, ImageIcon, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useAdminData } from '../../context/AdminDataContext'
 import { kategoriBerita } from '../../data/mockData'
 
@@ -8,11 +8,35 @@ const resolveImageUrl = (url) => {
   return url
 }
 
+const formatDate = (dateStr) => {
+  if (!dateStr) return '-'
+  try {
+    const d = new Date(dateStr)
+    if (isNaN(d.getTime())) return dateStr
+    return d.toLocaleDateString('id-ID', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    })
+  } catch {
+    return dateStr
+  }
+}
+
 export default function AdminBeritaPage() {
   const { beritaList, addBerita, updateBerita, deleteBerita } = useAdminData()
 
   const [searchTerm, setSearchTerm] = useState('')
   const [categoryFilter, setCategoryFilter] = useState('Semua')
+
+  // Pagination State
+  const [currentPage, setCurrentPage] = useState(1)
+  const itemsPerPage = 5
+
+  // Reset to page 1 whenever filters change
+  useEffect(() => {
+    setCurrentPage(1)
+  }, [searchTerm, categoryFilter])
 
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -96,6 +120,12 @@ export default function AdminBeritaPage() {
     return matchSearch && matchCategory
   })
 
+  // Pagination calculation
+  const totalPages = Math.ceil(filteredBerita.length / itemsPerPage)
+  const startIndex = (currentPage - 1) * itemsPerPage
+  const endIndex = Math.min(startIndex + itemsPerPage, filteredBerita.length)
+  const currentBeritaList = filteredBerita.slice(startIndex, endIndex)
+
   return (
     <div className="admin-page">
       <div className="admin-page-header">
@@ -141,38 +171,44 @@ export default function AdminBeritaPage() {
           <table className="admin-table">
             <thead>
               <tr>
-                <th style={{ width: '40%' }}>Judul Berita</th>
-                <th>Kategori</th>
-                <th>Tanggal</th>
-                <th>Penulis</th>
-                <th>Status</th>
-                <th style={{ textAlign: 'right' }}>Aksi</th>
+                <th style={{ width: '45%' }}>Judul Berita</th>
+                <th style={{ width: '15%' }}>Kategori</th>
+                <th style={{ width: '14%' }}>Tanggal</th>
+                <th style={{ width: '12%' }}>Penulis</th>
+                <th style={{ width: '10%' }}>Status</th>
+                <th style={{ width: '14%', textAlign: 'right' }}>Aksi</th>
               </tr>
             </thead>
             <tbody>
-              {filteredBerita.map((berita) => (
+              {currentBeritaList.map((berita) => (
                 <tr key={berita.id}>
                   <td>
                     <div className="flex items-center gap-3">
-                      {berita.gambar && (
-                        <img 
-                          src={resolveImageUrl(berita.gambar)} 
-                          alt="" 
-                          className="w-10 h-10 object-cover rounded-md flex-shrink-0"
-                          onError={(e) => { e.target.style.display = 'none' }}
-                        />
-                      )}
-                      <div>
-                        <div className="font-semibold text-sm line-clamp-1">{berita.judul}</div>
-                        <div className="text-xs text-gray-500 line-clamp-1 mt-0.5">{berita.ringkasan}</div>
+                      <div className="admin-berita-thumb flex-shrink-0">
+                        {berita.gambar ? (
+                          <img 
+                            src={resolveImageUrl(berita.gambar)} 
+                            alt="" 
+                            className="admin-berita-img"
+                            onError={(e) => { e.target.style.display = 'none' }}
+                          />
+                        ) : (
+                          <div className="admin-berita-placeholder">
+                            <Newspaper size={20} />
+                          </div>
+                        )}
+                      </div>
+                      <div style={{ minWidth: 0, flex: 1 }}>
+                        <div className="font-semibold text-sm text-gray-900 line-clamp-1" title={berita.judul}>{berita.judul}</div>
+                        <div className="text-xs text-gray-500 line-clamp-1 mt-0.5" title={berita.ringkasan}>{berita.ringkasan}</div>
                       </div>
                     </div>
                   </td>
                   <td>
                     <span className="badge badge-teal">{berita.kategori}</span>
                   </td>
-                  <td className="text-sm">{berita.tanggal}</td>
-                  <td className="text-sm">{berita.penulis || 'Admin'}</td>
+                  <td className="text-sm text-gray-600 font-medium">{formatDate(berita.tanggal)}</td>
+                  <td className="text-sm text-gray-600">{berita.penulis || 'Admin'}</td>
                   <td>
                     <span className={`badge ${berita.status === 'Draft' ? 'badge-amber' : 'badge-emerald'}`}>
                       {berita.status || 'Publish'}
@@ -215,6 +251,47 @@ export default function AdminBeritaPage() {
             </tbody>
           </table>
         </div>
+
+        {/* Pagination Bar */}
+        {filteredBerita.length > 0 && (
+          <div className="admin-table-pagination flex flex-wrap items-center justify-between gap-3 text-sm">
+            <div className="text-gray-500 text-xs sm:text-sm">
+              Menampilkan <span className="font-semibold text-gray-800">{startIndex + 1}</span> - <span className="font-semibold text-gray-800">{endIndex}</span> dari <span className="font-semibold text-gray-800">{filteredBerita.length}</span> berita
+            </div>
+
+            {totalPages > 1 && (
+              <div className="flex items-center gap-1.5">
+                <button
+                  className="admin-pagination-btn"
+                  disabled={currentPage === 1}
+                  onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                  title="Halaman Sebelumnya"
+                >
+                  <ChevronLeft size={16} />
+                </button>
+
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                  <button
+                    key={page}
+                    className={`admin-pagination-btn ${currentPage === page ? 'active' : ''}`}
+                    onClick={() => setCurrentPage(page)}
+                  >
+                    {page}
+                  </button>
+                ))}
+
+                <button
+                  className="admin-pagination-btn"
+                  disabled={currentPage === totalPages}
+                  onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                  title="Halaman Selanjutnya"
+                >
+                  <ChevronRight size={16} />
+                </button>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Modal Add / Edit */}

@@ -6,6 +6,8 @@ import { useAdminData } from '../context/AdminDataContext'
 import { Monitor, Calculator, Building2, Users, GraduationCap, Award, ChevronRight, ArrowLeft, CheckCircle2 } from 'lucide-react'
 
 const icons = { Monitor, Calculator, Building2 }
+const defaultIcons = { TRKJ: Monitor, ALKS: Calculator, MKSP: Building2 }
+const defaultColors = { TRKJ: '#3b82f6', ALKS: '#10b981', MKSP: '#f59e0b', DEFAULT: '#3b82f6' }
 
 export default function ProdiPage() {
   const { programStudi = mockProdi } = useAdminData()
@@ -13,7 +15,8 @@ export default function ProdiPage() {
 
   if (selectedProdi) {
     const prodi = programStudi.find(p => p.id === selectedProdi)
-    const Icon = icons[prodi.icon] || Monitor
+    const Icon = icons[prodi.icon] || defaultIcons[prodi.kode] || Monitor
+    const prodiColor = prodi.color || defaultColors[prodi.kode] || defaultColors.DEFAULT
 
     return (
       <div className="prodi-detail">
@@ -28,7 +31,7 @@ export default function ProdiPage() {
             <div className="prodi-detail-grid">
               <div className="prodi-detail-main animate-fade-in-up">
                 <div className="prodi-detail-header">
-                  <div className="prodi-detail-icon" style={{ background: prodi.color }}>
+                  <div className="prodi-detail-icon" style={{ background: prodiColor }}>
                     <Icon size={32} color="white" />
                   </div>
                   <div>
@@ -216,15 +219,16 @@ export default function ProdiPage() {
         <div className="container">
           <div className="prodi-list">
             {programStudi.map((prodi, i) => {
-              const Icon = icons[prodi.icon] || Monitor
+              const Icon = icons[prodi.icon] || defaultIcons[prodi.kode] || Monitor
+              const prodiColor = prodi.color || defaultColors[prodi.kode] || defaultColors.DEFAULT
               return (
                 <div key={prodi.id} className={`prodi-list-item animate-fade-in-up delay-${i + 1}`} onClick={() => setSelectedProdi(prodi.id)}>
-                  <div className="prodi-list-icon" style={{ background: `${prodi.color}15` }}>
-                    <Icon size={36} style={{ color: prodi.color }} />
+                  <div className="prodi-list-icon" style={{ background: `${prodiColor}15` }}>
+                    <Icon size={36} style={{ color: prodiColor }} />
                   </div>
                   <div className="prodi-list-content">
                     <div className="prodi-list-top">
-                      <span className="badge" style={{ background: `${prodi.color}15`, color: prodi.color }}>{prodi.kode}</span>
+                      <span className="badge" style={{ background: `${prodiColor}15`, color: prodiColor }}>{prodi.kode}</span>
                       <span className="badge badge-teal"><Award size={12} /> {prodi.akreditasi}</span>
                     </div>
                     <h3>{prodi.nama}</h3>

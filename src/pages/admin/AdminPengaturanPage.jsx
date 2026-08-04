@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { Settings, Save, CheckCircle2, Globe, Share2, ExternalLink, Search, Plus, Trash2, Lock, KeyRound, Eye, EyeOff } from 'lucide-react'
+import { Settings, Save, CheckCircle2, Globe, Share2, ExternalLink, Search, Plus, Trash2, Lock, KeyRound, Eye, EyeOff, BarChart3 } from 'lucide-react'
 import { useAdminData } from '../../context/AdminDataContext'
 
 export default function AdminPengaturanPage() {
-  const { kontakInfo, updateKontakInfo, changePassword } = useAdminData()
+  const { kontakInfo, updateKontakInfo, statistikKampus, updateStatistikKampus, changePassword } = useAdminData()
 
   const [showSavedNotification, setShowSavedNotification] = useState(false)
 
@@ -32,9 +32,17 @@ export default function AdminPengaturanPage() {
     seoDescription: 'Website resmi Politeknik Wahdah Islamiyah Makassar (POLTEKWIM). Menyelenggarakan pendidikan vokasi D-III dan D-IV berbasis kompetensi dan nilai Islam.'
   })
 
+  const [statsData, setStatsData] = useState({
+    programStudi: statistikKampus.programStudi || 3,
+    dosen: statistikKampus.dosen || 17,
+    mahasiswaAktif: statistikKampus.mahasiswaAktif || 295,
+    lulusan: statistikKampus.lulusan || 0
+  })
+
   const handleSubmit = (e) => {
     e.preventDefault()
     updateKontakInfo(formData)
+    updateStatistikKampus(statsData)
     setShowSavedNotification(true)
     setTimeout(() => setShowSavedNotification(false), 3000)
   }
@@ -290,6 +298,52 @@ export default function AdminPengaturanPage() {
               value={formData.seoDescription}
               onChange={(e) => setFormData({ ...formData, seoDescription: e.target.value })}
             />
+          </div>
+        </div>
+
+        {/* Statistik Utama Kampus */}
+        <div className="admin-card p-6">
+          <h3 className="font-bold text-lg text-gray-900 mb-4 flex items-center gap-2">
+            <BarChart3 size={18} className="text-teal" />
+            Statistik Utama Kampus (Tampil di Beranda Utama)
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="form-group">
+              <label className="font-semibold text-sm">Jumlah Program Studi</label>
+              <input
+                type="number"
+                className="form-control text-sm"
+                value={statsData.programStudi}
+                onChange={(e) => setStatsData({ ...statsData, programStudi: parseInt(e.target.value) || 0 })}
+              />
+            </div>
+            <div className="form-group">
+              <label className="font-semibold text-sm">Jumlah Dosen Profesional</label>
+              <input
+                type="number"
+                className="form-control text-sm"
+                value={statsData.dosen}
+                onChange={(e) => setStatsData({ ...statsData, dosen: parseInt(e.target.value) || 0 })}
+              />
+            </div>
+            <div className="form-group">
+              <label className="font-semibold text-sm">Jumlah Mahasiswa Aktif</label>
+              <input
+                type="number"
+                className="form-control text-sm"
+                value={statsData.mahasiswaAktif}
+                onChange={(e) => setStatsData({ ...statsData, mahasiswaAktif: parseInt(e.target.value) || 0 })}
+              />
+            </div>
+            <div className="form-group">
+              <label className="font-semibold text-sm">Total Alumni / Lulusan</label>
+              <input
+                type="number"
+                className="form-control text-sm"
+                value={statsData.lulusan}
+                onChange={(e) => setStatsData({ ...statsData, lulusan: parseInt(e.target.value) || 0 })}
+              />
+            </div>
           </div>
         </div>
 

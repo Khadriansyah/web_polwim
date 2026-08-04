@@ -1,11 +1,8 @@
 require('dotenv').config();
 const { PrismaClient } = require('@prisma/client');
-const { PrismaPg } = require('@prisma/adapter-pg');
 const bcrypt = require('bcryptjs');
 
-const connectionString = process.env.DATABASE_URL;
-const adapter = new PrismaPg({ connectionString });
-const prisma = new PrismaClient({ adapter });
+const prisma = new PrismaClient();
 
 async function main() {
   console.log('🌱 Seeding database...');
@@ -206,8 +203,8 @@ async function main() {
       { nama: 'SIAKAD', url: '#', deskripsi: 'Sistem Informasi Akademik' },
       { nama: 'E-Learning', url: '#', deskripsi: 'Platform Pembelajaran Daring' },
       { nama: 'Perpustakaan', url: '#', deskripsi: 'Perpustakaan Digital' },
-      { nama: 'Jurnal Ilmiah', url: '#', deskripsi: 'Portal Jurnal Ilmiah' },
-      { nama: 'PMB Online', url: 'https://pmb.uwais.ac.id/', deskripsi: 'Pendaftaran Mahasiswa Baru' }
+      { nama: 'Jurnal Ilmiah', url: 'https://journal.uwais.ac.id/', deskripsi: 'Portal Jurnal Ilmiah' },
+      { nama: 'PMB Online', url: 'https://pmb.uwais.ac.id', deskripsi: 'Pendaftaran Mahasiswa Baru' }
     ]),
     'koordinat': JSON.stringify({ lat: -5.177, lng: 119.487 }),
     'statistik_programStudi': '3',
