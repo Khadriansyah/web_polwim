@@ -55,8 +55,8 @@ export default function BeritaPage() {
                 <span className="berita-meta-item"><User size={14} /> {berita.penulis}</span>
               </div>
               <h1 className="berita-article-title">{berita.judul}</h1>
-              <div className="berita-article-content">
-                {berita.konten.split('\n\n').map((p, i) => (
+              <div className="berita-article-content" style={{ whiteSpace: 'pre-line' }}>
+                {(berita.konten || berita.ringkasan || '').split(/\n\s*\n/).map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
               </div>
@@ -111,11 +111,14 @@ export default function BeritaPage() {
             margin-bottom: var(--space-8);
             letter-spacing: -0.02em;
           }
+          .berita-article-content {
+            white-space: pre-line;
+          }
           .berita-article-content p {
-            font-size: var(--font-size-base);
-            color: var(--gray-600);
-            line-height: 1.9;
-            margin-bottom: var(--space-5);
+            font-size: 1.0625rem;
+            color: var(--gray-700);
+            line-height: 1.85;
+            margin-bottom: var(--space-6);
           }
           .berita-nav {
             display: flex;
