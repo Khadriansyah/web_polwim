@@ -28,7 +28,7 @@ export default function TentangKamiPage() {
               </div>
               <div className="tentang-facts">
                 {[
-                  { icon: Calendar, label: 'Tahun Berdiri', value: '2019' },
+                  { icon: Calendar, label: 'Tahun Berdiri', value: '2025' },
                   { icon: MapPin, label: 'Lokasi', value: 'Makassar, Sulsel' },
                   { icon: Award, label: 'Status', value: 'Swasta' },
                   { icon: BookOpen, label: 'Program Studi', value: '3 Prodi' }
